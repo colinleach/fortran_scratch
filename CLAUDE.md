@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-A private hard fork of the Exercism Fortran track, used for experimentation, mainly to develop a concept syllabus: the track has 45 practice exercises, but no concepts or concept exercises yet.
+A private hard fork of the Exercism Fortran track, used for experimentation, mainly to develop a concept syllabus: the track has 45 practice exercises, and upstream has no concepts or concept exercises.
 Work goes directly on `master`; there is no PR workflow here, and no `.github/` (so no CI runs on push).
 The user reviews and commits: leave changes uncommitted unless asked, and never push.
 
@@ -97,19 +97,17 @@ So a change to it here works locally, but not in `bin/verify-exercises-in-docker
 
 ### Concept exercises and concepts
 
-None exist yet.
-The plan for the syllabus will be in `docs/learning-path-development/LEARNING_PATH_ROADMAP.md`, which the `syllabus-design` skill creates; keep it in step with `concepts/` and `config.json`.
-The syllabus is strictly one concept per concept exercise, starting with the concept `basics` and the exercise `lasagna`.
+The plan for the syllabus is in `docs/learning-path-development/LEARNING_PATH_ROADMAP.md`, where a ✅ marks the concepts already written; keep it in step with `concepts/` and `config.json`.
+The syllabus is strictly one concept per concept exercise.
+`lasagna` (concept `basics`) is the first, and the model for the rest.
 
 - `concepts/<slug>/` holds `about.md`, `introduction.md`, `links.json` and `.meta/config.json`; each concept also needs an entry in the top-level `concepts[]`.
 - `exercises/concept/<slug>/` has the same files as a practice exercise, without `tests.toml` and `template.j2`, but with `.meta/exemplar.f90` as the reference solution, plus `.docs/` (`introduction.md`, `instructions.md`, `hints.md`) and `.meta/design.md`.
 - The exercise's `.docs/introduction.md` is generated from `.docs/introduction.md.tpl` by `bin/configlet generate -e <slug> -u -y`, which pulls in the concept's `introduction.md`.
   Never edit it by hand; rerun the command after changing the concept's introduction.
 
-The tooling is not ready for them.
-Before or along with the first one:
+The tooling is not fully ready for them:
 
-- `files.exemplar` in `config.json` says `exemplar.f90`, and should be `.meta/exemplar.f90`.
 - `bin/verify-exercises` and the root `CMakeLists.txt` cover only `exercises/practice/`.
 - `.gitignore` covers build output (`*.o`, `run_tests`) only in `exercises/practice/`.
 - `TesterMain.f90` and the test runner need to report task numbers (see above).

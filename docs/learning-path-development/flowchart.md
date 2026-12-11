@@ -15,6 +15,7 @@ Docs-only concepts have no exercise, so they don't appear, and arrows from them 
 graph TD
 
 start(("Start")) --basics--> basics["lasagna"]
+style basics fill:#0f0
 
 basics --booleans--> booleans["annalyns-infiltration"]
 

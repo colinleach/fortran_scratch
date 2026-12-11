@@ -29,10 +29,22 @@
       ".meta/example.f90"
     ],
     "exemplar": [
-      "exemplar.f90"
+      ".meta/exemplar.f90"
     ]
   },
   "exercises": {
+    "concept": [
+      {
+        "slug": "lasagna",
+        "name": "Lasagna",
+        "uuid": "d22b1c04-b931-4425-8cef-afa3d6e5e298",
+        "concepts": [
+          "basics"
+        ],
+        "prerequisites": [],
+        "status": "wip"
+      }
+    ],
     "practice": [
       {
         "slug": "acronym",
@@ -535,6 +547,13 @@
       "zipper"
     ]
   },
+  "concepts": [
+    {
+      "uuid": "e96f4ac7-5acf-4629-87af-de5e8264b096",
+      "slug": "basics",
+      "name": "Basics"
+    }
+  ],
   "key_features": [
     {
       "title": "Scientific computing",

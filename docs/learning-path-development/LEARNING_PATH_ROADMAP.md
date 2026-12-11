@@ -35,7 +35,7 @@ Sorting, sets, dictionaries, dates and regular expressions are left out, since F
 
 A ✅ marks a concept whose docs and exercise both exist, or whose docs exist for a docs-only concept.
 
-### `basics`
+### `basics` ✅
 
 - **Prerequisites**: None
 - **Teaches**: Modules with `contains`, functions with their dummy arguments, `intent(in)` and result, `implicit none`, declaring `integer` variables and `parameter` constants, assignment, `+`, `-` and `*` on integers, calling a function, naming conventions, and `!` comments.
