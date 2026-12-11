@@ -1,0 +1,581 @@
+{
+  "language": "Fortran",
+  "slug": "fortran",
+  "active": true,
+  "status": {
+    "concept_exercises": false,
+    "test_runner": true,
+    "representer": false,
+    "analyzer": false
+  },
+  "blurb": "Fortran is one of the oldest languages still in use today, latest revision is 2018. The name Fortran is derived from FORmula TRANslation. It still shines for numerical high performance computing.",
+  "version": 3,
+  "online_editor": {
+    "indent_style": "space",
+    "indent_size": 2,
+    "highlightjs_language": "fortran"
+  },
+  "test_runner": {
+    "average_run_time": 2
+  },
+  "files": {
+    "solution": [
+      "%{snake_slug}.f90"
+    ],
+    "test": [
+      "%{snake_slug}_test.f90"
+    ],
+    "example": [
+      ".meta/example.f90"
+    ],
+    "exemplar": [
+      "exemplar.f90"
+    ]
+  },
+  "exercises": {
+    "practice": [
+      {
+        "slug": "acronym",
+        "name": "Acronym",
+        "uuid": "126acd3f-9ad5-46be-ae29-188fdbd7adf7",
+        "practices": [],
+        "prerequisites": [],
+        "difficulty": 1,
+        "topics": [
+          "conditionals",
+          "logic",
+          "loops",
+          "math"
+        ]
+      },
+      {
+        "slug": "armstrong-numbers",
+        "name": "Armstrong Numbers",
+        "uuid": "b752faa1-2262-4be1-9699-1d684f6d479a",
+        "practices": [],
+        "prerequisites": [],
+        "difficulty": 1,
+        "topics": [
+          "comparisons",
+          "numbers",
+          "strings"
+        ]
+      },
+      {
+        "slug": "binary-search",
+        "name": "Binary Search",
+        "uuid": "e8ecfec1-2fc2-4216-a468-ef8d63e69bee",
+        "practices": [],
+        "prerequisites": [],
+        "difficulty": 1
+      },
+      {
+        "slug": "bob",
+        "name": "Bob",
+        "uuid": "c0657767-1d7f-4262-b932-50ab53b9c220",
+        "practices": [],
+        "prerequisites": [],
+        "difficulty": 1,
+        "topics": [
+          "conditionals",
+          "equality",
+          "strings"
+        ]
+      },
+      {
+        "slug": "collatz-conjecture",
+        "name": "Collatz Conjecture",
+        "uuid": "056c0605-8e8f-423c-b726-4daf6dc30b4c",
+        "practices": [],
+        "prerequisites": [],
+        "difficulty": 1,
+        "topics": [
+          "conditionals",
+          "logic",
+          "loops",
+          "math"
+        ]
+      },
+      {
+        "slug": "darts",
+        "name": "Darts",
+        "uuid": "4e7b84c0-5f6c-4bf3-b991-d7eae18ca05f",
+        "practices": [],
+        "prerequisites": [],
+        "difficulty": 1
+      },
+      {
+        "slug": "difference-of-squares",
+        "name": "Difference of Squares",
+        "uuid": "dd6c972e-3c85-4a92-b8e5-d58ea3cadfa0",
+        "practices": [],
+        "prerequisites": [],
+        "difficulty": 1,
+        "topics": [
+          "math"
+        ]
+      },
+      {
+        "slug": "eliuds-eggs",
+        "name": "Eliuds-Eggs",
+        "uuid": "76c695aa-475c-4fdc-b87d-79fc9c1a7e11",
+        "practices": [],
+        "prerequisites": [],
+        "difficulty": 1
+      },
+      {
+        "slug": "grains",
+        "name": "Grains",
+        "uuid": "859da858-c6c2-4509-b32e-0fb4e461e1a5",
+        "practices": [],
+        "prerequisites": [],
+        "difficulty": 1,
+        "topics": [
+          "numbers",
+          "math"
+        ]
+      },
+      {
+        "slug": "hamming",
+        "name": "Hamming",
+        "uuid": "c4b23221-b6a8-452c-9816-c30501fc690f",
+        "practices": [],
+        "prerequisites": [],
+        "difficulty": 1,
+        "topics": [
+          "bitwise_operations",
+          "integers",
+          "type_conversion"
+        ]
+      },
+      {
+        "slug": "hello-world",
+        "name": "Hello World",
+        "uuid": "b71d9258-78ef-4986-b9ed-ebf93b72d399",
+        "practices": [],
+        "prerequisites": [],
+        "difficulty": 1,
+        "topics": [
+          "conditionals",
+          "optional_values",
+          "text_formatting"
+        ]
+      },
+      {
+        "slug": "isbn-verifier",
+        "name": "ISBN Verifier",
+        "uuid": "a9880507-d14c-4fb1-8320-94c63a15b7d2",
+        "practices": [],
+        "prerequisites": [],
+        "difficulty": 1
+      },
+      {
+        "slug": "isogram",
+        "name": "Isogram",
+        "uuid": "0c16dde4-a74a-49e0-8b2c-6fa4a104e7b9",
+        "practices": [],
+        "prerequisites": [],
+        "difficulty": 1
+      },
+      {
+        "slug": "luhn",
+        "name": "Luhn",
+        "uuid": "99b47337-5bb0-4518-9fd5-44161a0ab3e9",
+        "practices": [],
+        "prerequisites": [],
+        "difficulty": 1
+      },
+      {
+        "slug": "matrix",
+        "name": "Matrix",
+        "uuid": "5d4b176a-d656-4975-a937-ef3e4e830d3f",
+        "practices": [],
+        "prerequisites": [],
+        "difficulty": 1,
+        "topics": [
+          "algorithms",
+          "conditionals",
+          "lists",
+          "loops",
+          "matrices",
+          "sets"
+        ]
+      },
+      {
+        "slug": "nth-prime",
+        "name": "Nth Prime",
+        "uuid": "423a13d3-8e2a-483a-8da5-50bfa76c04f4",
+        "practices": [],
+        "prerequisites": [],
+        "difficulty": 1,
+        "topics": [
+          "algorithms",
+          "lists",
+          "loops",
+          "math"
+        ]
+      },
+      {
+        "slug": "pangram",
+        "name": "Pangram",
+        "uuid": "c9100446-6e8a-4171-9c1c-61f2b86ba24f",
+        "practices": [],
+        "prerequisites": [],
+        "difficulty": 1,
+        "topics": [
+          "algorithms",
+          "conditionals",
+          "filtering",
+          "logic",
+          "loops",
+          "strings"
+        ]
+      },
+      {
+        "slug": "perfect-numbers",
+        "name": "Perfect Numbers",
+        "uuid": "81b492ae-0a1f-4247-bd21-7da5fa911104",
+        "practices": [],
+        "prerequisites": [],
+        "difficulty": 1,
+        "topics": [
+          "logicals",
+          "conditionals",
+          "loops",
+          "comparisons",
+          "numbers"
+        ]
+      },
+      {
+        "slug": "queen-attack",
+        "name": "Queen Attack",
+        "uuid": "0383afd8-8e78-43d8-82ed-fac5f4073532",
+        "practices": [],
+        "prerequisites": [],
+        "difficulty": 1,
+        "topics": [
+          "logicals",
+          "conditionals",
+          "comparisons",
+          "numbers"
+        ]
+      },
+      {
+        "slug": "raindrops",
+        "name": "Raindrops",
+        "uuid": "15bab787-1566-45e9-9e26-0bb7f57bbcd5",
+        "practices": [],
+        "prerequisites": [],
+        "difficulty": 1,
+        "topics": [
+          "algorithms",
+          "loops",
+          "math"
+        ]
+      },
+      {
+        "slug": "rna-transcription",
+        "name": "RNA Transcription",
+        "uuid": "6fa09622-b92d-42ae-aeba-b68717c0b51c",
+        "practices": [],
+        "prerequisites": [],
+        "difficulty": 1,
+        "topics": [
+          "conditionals",
+          "logic",
+          "loops",
+          "maps",
+          "strings",
+          "transforming"
+        ]
+      },
+      {
+        "slug": "roman-numerals",
+        "name": "Roman Numerals",
+        "uuid": "9f587de2-a156-4ee1-83aa-0b6ce0a47c60",
+        "practices": [],
+        "prerequisites": [],
+        "difficulty": 1
+      },
+      {
+        "slug": "saddle-points",
+        "name": "Saddle Points",
+        "uuid": "0a4da1c1-8c20-44ac-8d31-c99895102578",
+        "practices": [],
+        "prerequisites": [],
+        "difficulty": 1
+      },
+      {
+        "slug": "sieve",
+        "name": "Sieve",
+        "uuid": "795a61fe-1c18-478c-beff-98ed7c608070",
+        "practices": [],
+        "prerequisites": [],
+        "difficulty": 1
+      },
+      {
+        "slug": "space-age",
+        "name": "Space Age",
+        "uuid": "01a79e36-786b-45a1-83dd-2a883f0527eb",
+        "practices": [],
+        "prerequisites": [],
+        "difficulty": 1,
+        "topics": [
+          "numbers",
+          "math"
+        ]
+      },
+      {
+        "slug": "sum-of-multiples",
+        "name": "Sum of Multiples",
+        "uuid": "848beda6-2e2c-4c7c-bc5c-e469d7fcc3c1",
+        "practices": [],
+        "prerequisites": [],
+        "difficulty": 1
+      },
+      {
+        "slug": "triangle",
+        "name": "Triangle",
+        "uuid": "58e138e9-55d8-49fa-b05d-70a6aa627b21",
+        "practices": [],
+        "prerequisites": [],
+        "difficulty": 1,
+        "topics": [
+          "bools",
+          "conditionals",
+          "comparisons",
+          "numbers",
+          "sequences",
+          "interfaces"
+        ]
+      },
+      {
+        "slug": "two-fer",
+        "name": "Two-Fer",
+        "uuid": "0ee87521-e88e-4230-87da-26eba66db914",
+        "practices": [],
+        "prerequisites": [],
+        "difficulty": 1
+      },
+      {
+        "slug": "yacht",
+        "name": "Yacht",
+        "uuid": "26d9bb69-fb20-4563-8ad7-e5a0ad1392a3",
+        "practices": [],
+        "prerequisites": [],
+        "difficulty": 1,
+        "topics": [
+          "logicals",
+          "conditionals",
+          "comparisons",
+          "numbers",
+          "sequences",
+          "strings"
+        ]
+      },
+      {
+        "slug": "leap",
+        "name": "Leap",
+        "uuid": "609a16cb-6b46-4697-addb-b8e4793c56a2",
+        "practices": [],
+        "prerequisites": [],
+        "difficulty": 2
+      },
+      {
+        "slug": "reverse-string",
+        "name": "Reverse String",
+        "uuid": "f93103ae-b124-4081-8100-59fd5b626a4f",
+        "practices": [],
+        "prerequisites": [],
+        "difficulty": 2
+      },
+      {
+        "slug": "allergies",
+        "name": "Allergies",
+        "uuid": "52b1856c-7570-4d75-aaa9-e1cff3cb6155",
+        "practices": [],
+        "prerequisites": [],
+        "difficulty": 3,
+        "topics": [
+          "bools",
+          "conditionals",
+          "comparisons",
+          "numbers",
+          "sequences",
+          "interfaces"
+        ]
+      },
+      {
+        "slug": "high-scores",
+        "name": "High Scores",
+        "uuid": "d4c9aef2-b71e-41d9-897e-defb3e1ee304",
+        "practices": [],
+        "prerequisites": [],
+        "difficulty": 3,
+        "topics": [
+          "conditionals",
+          "comparisons",
+          "numbers",
+          "arrays",
+          "maximum"
+        ]
+      },
+      {
+        "slug": "largest-series-product",
+        "name": "Largest-Series-Product",
+        "uuid": "fcdb9ea8-e6ab-4c3c-84e1-277847bac80b",
+        "practices": [],
+        "prerequisites": [],
+        "difficulty": 3
+      },
+      {
+        "slug": "line-up",
+        "name": "Line-Up",
+        "uuid": "c2ab1539-ccc5-4270-997b-fe5be375698a",
+        "practices": [],
+        "prerequisites": [],
+        "difficulty": 3
+      },
+      {
+        "slug": "prime-factors",
+        "name": "Prime Factors",
+        "uuid": "05bf6ff9-2447-495e-96b0-323014678be6",
+        "practices": [],
+        "prerequisites": [],
+        "difficulty": 3
+      },
+      {
+        "slug": "rational-numbers",
+        "name": "Rational Numbers",
+        "uuid": "8cb180f8-2810-429c-8996-acdfd120b737",
+        "practices": [],
+        "prerequisites": [],
+        "difficulty": 3,
+        "topics": [
+          "logicals",
+          "conditionals",
+          "loops",
+          "comparisons",
+          "numbers"
+        ]
+      },
+      {
+        "slug": "secret-handshake",
+        "name": "Secret-Handshake",
+        "uuid": "a54ba6a1-e98b-4bbc-b109-0b430123ea36",
+        "practices": [],
+        "prerequisites": [],
+        "difficulty": 3
+      },
+      {
+        "slug": "all-your-base",
+        "name": "All Your Base",
+        "uuid": "d9397188-1910-4873-bac0-d044ca13dbc0",
+        "practices": [],
+        "prerequisites": [],
+        "difficulty": 4
+      },
+      {
+        "slug": "game-of-life",
+        "name": "Conway's Game of Life",
+        "uuid": "07e9129d-bd58-4d5d-9380-4433d8f3446e",
+        "practices": [],
+        "prerequisites": [],
+        "difficulty": 4
+      },
+      {
+        "slug": "anagram",
+        "name": "Anagram",
+        "uuid": "097e1e3b-4118-4c23-ac85-eecb9a4c1cdb",
+        "practices": [],
+        "prerequisites": [],
+        "difficulty": 5
+      },
+      {
+        "slug": "flower-field",
+        "name": "Flower Field",
+        "uuid": "e4f5b8d7-4afd-46e2-8843-ecb633fa974a",
+        "practices": [],
+        "prerequisites": [],
+        "difficulty": 5
+      },
+      {
+        "slug": "protein-translation",
+        "name": "Protein Translation",
+        "uuid": "3d2ba0a1-2a2a-4e1f-89e8-c5add9ddceef",
+        "practices": [],
+        "prerequisites": [],
+        "difficulty": 5,
+        "topics": [
+          "lists",
+          "strings"
+        ]
+      },
+      {
+        "slug": "two-bucket",
+        "name": "Two Bucket",
+        "uuid": "72903302-3448-43cf-884a-e265c97f79bc",
+        "practices": [],
+        "prerequisites": [],
+        "difficulty": 6
+      },
+      {
+        "slug": "linked-list",
+        "name": "Linked List",
+        "uuid": "ff677dc5-c9b9-4a2e-9e5d-7202d2ec979a",
+        "practices": [],
+        "prerequisites": [],
+        "difficulty": 8
+      }
+    ],
+    "foregone": [
+      "flatten-array",
+      "meetup",
+      "swift-scheduling",
+      "zipper"
+    ]
+  },
+  "key_features": [
+    {
+      "title": "Scientific computing",
+      "content": "Fortran is used heavily in scientific computing and engineering.",
+      "icon": "scientific"
+    },
+    {
+      "title": "Cross-platform",
+      "content": "Fortran is portable and can run on almost any platform.",
+      "icon": "cross-platform"
+    },
+    {
+      "title": "Performant",
+      "content": "Fortran has been consistently rated as one of the highest performing languages for energy and time.",
+      "icon": "fast"
+    },
+    {
+      "title": "Stable",
+      "content": "The Fortran values stability and backwards compatibility, Fortran programs can run for decades.",
+      "icon": "stable"
+    },
+    {
+      "title": "Math",
+      "content": "The name of Fortran derived from Formula Translation. Natively supports arrays and complex numbers.",
+      "icon": "multi-paradigm"
+    },
+    {
+      "title": "Efficient",
+      "content": "Fortran has been optimized for decades to execute efficiently.",
+      "icon": "powerful"
+    }
+  ],
+  "tags": [
+    "execution_mode/compiled",
+    "paradigm/imperative",
+    "paradigm/procedural",
+    "platform/linux",
+    "platform/mac",
+    "platform/windows",
+    "runtime/language_specific",
+    "typing/strong",
+    "used_for/scientific_calculations"
+  ]
+}

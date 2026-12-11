@@ -1,0 +1,21 @@
+bin/configlet
+bin/configlet.exe
+
+# We're using a very extensive ignore as there are many files we want to ignore,
+# included compiled binaries that have no extensions
+exercises/practice/*/**
+!exercises/practice/*/.docs/
+!exercises/practice/*/.docs/*
+!exercises/practice/*/.meta/
+!exercises/practice/*/.meta/*
+!exercises/practice/*/CMakeLists.txt
+!exercises/practice/*/Makefile
+!exercises/practice/*/**/*.f90
+exercises/practice/*/*_build_all.f90
+
+*.mod
+build/
+__pycache__/
+.vscode/
+
+CLAUDE.md
