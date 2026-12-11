@@ -1,0 +1,244 @@
+# Fortran Track Learning Path Roadmap
+
+This document is the plan for the Fortran track's concepts and concept exercises.
+It lists every planned concept in syllabus order, with what it teaches and which exercise teaches it.
+It is a working document for maintainers, and is not shown on the Exercism website.
+
+The `syllabus-design` skill writes and updates it.
+The `add-concept` and `add-concept-exercise` skills read it.
+
+## Design principles
+
+- **One concept per exercise**: each concept is taught by exactly one concept exercise, and each exercise teaches exactly one concept.
+- **Prerequisites form a graph**: every concept except `basics` has one or more prerequisites, and each exercise must be solvable with its own concept plus those up its prerequisite chain.
+- **Standard Fortran 2008**: everything must compile with `gfortran -std=f2008`, with no GNU extensions and no libraries.
+- **Reuse existing Exercism stories** where they fit, and invent new stories only where none does.
+- **Docs-only concepts**: a concept with no suitable exercise can be written without one, as reference docs to link to.
+  Its **Concept Exercise** line says "None: docs only".
+  No exercise can list it as a prerequisite, since no exercise teaches it, so its **Prerequisites** only suggest a reading order.
+
+## Open questions
+
+- **`conditionals` versus `numbers` (decided, 2026-12-11)**: the syllabus starts in a single line, `basics`, `booleans`, `numbers`, then `conditionals`, so that `cars-assemble` can use real arithmetic.
+  The `numbers` exercise cannot use any branching.
+- **Derived types in stubs (decided, 2026-12-11)**: the stub of `bandwagoner` contains an empty type for the student to fill in, since a missing type is a compile error, which fails every test.
+  Its tests therefore go through the student's procedures, and never read components directly.
+- **Stubs for `type-bound-procedures`, `type-extension` and `operator-overloading` (undecided)**: a test that calls `alien%hit()`, or adds two amounts with `+`, does not compile unless the stub already declares the binding or the operator.
+  But writing those declarations is much of what these concepts teach.
+  Decide how much each stub gives away before writing the first of them.
+- **`procedure-arguments` with `cheese-club` (undecided)**: the weakest match between a concept and its exercise.
+  Look again for a better story before writing it.
+
+Sorting, sets, dictionaries, dates and regular expressions are left out, since Fortran has little or no built-in support for them.
+
+## Concepts
+
+A ✅ marks a concept whose docs and exercise both exist, or whose docs exist for a docs-only concept.
+
+### `basics`
+
+- **Prerequisites**: None
+- **Teaches**: Modules with `contains`, functions with their dummy arguments, `intent(in)` and result, `implicit none`, declaring `integer` variables and `parameter` constants, assignment, `+`, `-` and `*` on integers, calling a function, naming conventions, and `!` comments.
+- **Concept Exercise**: *Lasagna* (`lasagna`, existing story, from `julia/lasagna`): compute preparation, remaining and total cooking times with simple functions.
+- **Note**: The stub declares every function, since a missing one is a compile error.
+
+### `booleans`
+
+- **Prerequisites**: `basics`
+- **Teaches**: The `logical` type, `.true.` and `.false.`, and `.and.`, `.or.`, `.not.`, `.eqv.` and `.neqv.`, with their precedence.
+- **Concept Exercise**: *Annalyn's Infiltration* (`annalyns-infiltration`, existing story, from `julia/annalyns-infiltration`): decide which rescue actions are possible from logical flags.
+- **Note**: Any placeholder passes some of the tests, since there are only two values.
+
+### `numbers`
+
+- **Prerequisites**: `booleans`
+- **Teaches**: `integer`, `real` and `double precision`, and literals such as `1.5d0`; mixed arithmetic and integer division; `**`; `mod` and `modulo`; conversion with `int`, `nint`, `floor`, `ceiling`, `real` and `dble`; `abs`, `min`, `max` and `sqrt`.
+- **Concept Exercise**: *Currency Exchange* (`currency-exchange`, existing story, from `julia/currency-exchange`): work out exchanged values, numbers of bills and leftovers.
+- **Note**: The exercise must not need `if`, since `conditionals` comes later. Use `double precision`, which the test harness compares sensibly. Other kinds are left to `kinds`.
+
+### `conditionals`
+
+- **Prerequisites**: `numbers`
+- **Teaches**: Comparison operators (`==`, `/=`, `<`, `<=`, `>`, `>=`), and `if` as a block with `else if` and `else`, and as a one-line statement.
+- **Concept Exercise**: *Cars, Assemble!* (`cars-assemble`, existing story, from `julia/cars-assemble`): compute success rates and production by speed band.
+
+### `loops`
+
+- **Prerequisites**: `conditionals`
+- **Teaches**: Counted `do` loops with a step, `do while`, endless `do`, `exit` and `cycle`, and named loops.
+- **Concept Exercise**: *Interest is Interesting* (`interest-is-interesting`, existing story, from `csharp/interest-is-interesting`): compute interest, and the years needed to reach a balance.
+- **Note**: Chosen over `julia/mixed-juices`, which needs arrays.
+
+### `strings`
+
+- **Prerequisites**: `conditionals`
+- **Teaches**: `character` variables with fixed, assumed (`len=*`) and deferred (`len=:`, `allocatable`) length, blank padding and truncation, `//`, substrings, `len`, `len_trim`, `trim`, `adjustl` and `index`.
+- **Concept Exercise**: *Log Levels* (`log-levels`, existing story, from `julia/log-levels`): extract and reformat parts of log lines.
+- **Note**: Fortran has no function to change case, so the log level is returned unchanged. `assert_equal` ignores trailing blanks, so test `len` where trimming matters.
+
+### `characters`
+
+- **Prerequisites**: `strings`, `loops`
+- **Teaches**: Looping over the characters of a string, `iachar` and `achar`, comparing characters, changing case by arithmetic, and `scan` and `verify`.
+- **Concept Exercise**: *Squeaky Clean* (`squeaky-clean`, existing story, from `julia/squeaky-clean`): clean up identifiers character by character.
+- **Note**: Drop the Greek letters, which are outside ASCII.
+
+### `select-case`
+
+- **Prerequisites**: `strings`
+- **Teaches**: `select case` on integers, characters and logicals, with lists and ranges of values and `case default`.
+- **Concept Exercise**: *Blackjack* (`blackjack`, existing story, from `r/blackjack`): find card values and choose the first move.
+
+### `string-formatting`
+
+- **Prerequisites**: `strings`
+- **Teaches**: Writing to a string (an internal `write`), format strings with `a`, `i`, `f` and `x` descriptors, leading zeros (`i3.3`), minimum width (`i0`, `f0.1`), and reading numbers from a string.
+- **Concept Exercise**: *Party Robot* (`party-robot`, existing story, from `go/party-robot`): format greetings and directions.
+
+### `arrays`
+
+- **Prerequisites**: `loops`
+- **Teaches**: Array constructors, 1-based indexing, declaring explicit-shape and assumed-shape arrays, `size`, sections such as `a(2:4)`, looping over an array, and functions that return an array.
+- **Concept Exercise**: *Elyse's Enchantments* (`elyses-enchantments`, existing story, from `julia/elyses-enchantments`): manage a fixed-size stack of cards.
+- **Note**: Follow the adaptation already made in `../scheme_scratch/` for fixed-length vectors; inserting and removing cards is left to `allocatable-arrays`.
+
+### `array-operations`
+
+- **Prerequisites**: `arrays`
+- **Teaches**: Whole-array arithmetic and comparison, and `sum`, `product`, `maxval`, `minval`, `maxloc`, `minloc`, `any`, `all` and `count`.
+- **Concept Exercise**: *Bird Watcher* (`bird-watcher`, existing story, from `julia/bird-watcher`): summarize daily bird counts without loops.
+- **Note**: Incrementing today's count returns a new array, since `subroutines` comes later.
+
+### `array-masks`
+
+- **Prerequisites**: `array-operations`
+- **Teaches**: Logical masks, `pack`, `merge`, `where`, `findloc`, and the `mask` argument of `sum`, `count` and others.
+- **Concept Exercise**: *Elyse's Analytic Enchantments* (`elyses-analytic-enchantments`, existing story, from `r/elyses-analytic-enchantments`): search and filter a stack of cards.
+
+### `multi-dimensional-arrays`
+
+- **Prerequisites**: `array-operations`
+- **Teaches**: Matrices, `reshape`, column-major order, `shape` and `size` with `dim`, row and column sections, reductions along a dimension, `transpose`, and `spread`.
+- **Concept Exercise**: *Exercism Matrix* (`exercism-matrix`, existing story, from `julia/exercism-matrix`): build and transform a pixel logo.
+
+### `linear-algebra`
+
+- **Prerequisites**: `multi-dimensional-arrays`
+- **Teaches**: `dot_product`, `matmul`, `transpose`, `norm2`, and rotation matrices with `sin` and `cos`.
+- **Concept Exercise**: *Robot Revolution* (`robot-revolution`, existing story, from `julia/robot-revolution`): orient and rotate a robot.
+- **Note**: The test harness cannot compare real arrays, so the tests compare within a tolerance and pass a logical.
+
+### `elemental-procedures`
+
+- **Prerequisites**: `array-operations`
+- **Teaches**: `pure` and `elemental` functions, what they may not do, and calling them on scalars and on whole arrays.
+- **Concept Exercise**: *Coordinate Transformation* (`coordinate-transformation`, existing story, from `r/coordinate-transformation`): scale and translate coordinates.
+- **Note**: R's tasks 3 and 4 return closures, which Fortran lacks; replace them with elemental functions that combine scaling and translation. Avoid the name `scale`, which is an intrinsic function.
+
+### `subroutines`
+
+- **Prerequisites**: `arrays`, `strings`
+- **Teaches**: `subroutine` and `call`, `intent(in)`, `intent(out)` and `intent(inout)`, returning several results, changing an argument in place, and when to prefer a function.
+- **Concept Exercise**: *Lasagna Master* (`lasagna-master`, existing story, from `go/lasagna-master`): compute quantities, add an ingredient and scale a recipe.
+
+### `optional-arguments`
+
+- **Prerequisites**: `subroutines`
+- **Teaches**: `optional` arguments, `present`, default values, and keyword arguments in calls.
+- **Concept Exercise**: *Lilly's Lasagna Leftovers* (`lillys-lasagna-leftovers`, existing story, from `common-lisp/lillys-lasagna-leftovers`): cooking times with optional settings.
+- **Note**: The Common Lisp tasks that use rest arguments do not fit Fortran.
+
+### `allocatable-arrays`
+
+- **Prerequisites**: `subroutines`, `array-operations`
+- **Teaches**: `allocatable`, `allocate` and `deallocate`, `allocated`, reallocation on assignment, growing an array with a constructor such as `[a, x]`, and `move_alloc`.
+- **Concept Exercise**: *Magician in Training* (`magician-in-training`, existing story, from `swift/magician-in-training`): insert and remove cards.
+- **Note**: Change positions from 0-based to 1-based.
+
+### `errors`
+
+- **Prerequisites**: `subroutines`
+- **Teaches**: Reporting errors through status and message arguments, `stat`, `errmsg` and `iostat`, named constants for error codes, and `error stop`.
+- **Concept Exercise**: *Factory Sensors* (`factory-sensors`, existing story, from `julia/factory-sensors`): check sensors and report problems.
+- **Note**: Fortran has no exceptions, and tests cannot check for `error stop`, so that is in `about.md` only.
+
+### `procedure-arguments`
+
+- **Prerequisites**: `subroutines`, `multi-dimensional-arrays`, `array-masks`
+- **Teaches**: Passing procedures as arguments, `interface` blocks, abstract interfaces and the `procedure` declaration.
+- **Concept Exercise**: *Cheese Club* (`cheese-club`, existing story, from `julia/cheese-club`): classify customers by applying functions to their ratings.
+- **Note**: See **Open questions**: this exercise is a weak fit.
+
+### `derived-types`
+
+- **Prerequisites**: `subroutines`
+- **Teaches**: Defining a `type`, components and default values, structure constructors, `%` access, nested types, and types as arguments and results.
+- **Concept Exercise**: *Bandwagoner* (`bandwagoner`, existing story, from `fsharp/bandwagoner`): model basketball teams and coaches.
+- **Note**: The stub contains empty types, and the tests use only the student's procedures (see **Open questions**).
+
+### `type-bound-procedures`
+
+- **Prerequisites**: `derived-types`
+- **Teaches**: Procedures bound to a type, the passed-object argument with `class`, calling with `%`, and `private` components.
+- **Concept Exercise**: *Ellen's Alien Game* (`ellens-alien-game`, existing story, from `cpp/ellens-alien-game`): model aliens that can be hit and teleported.
+- **Note**: See **Open questions** for how much the stub gives away.
+
+### `type-extension`
+
+- **Prerequisites**: `type-bound-procedures`
+- **Teaches**: `extends`, overriding type-bound procedures, abstract types and `deferred` bindings, polymorphic `class` variables, and `select type`.
+- **Concept Exercise**: *Wizards and Warriors* (`wizards-and-warriors`, existing story, from `csharp/wizards-and-warriors`): model two kinds of character.
+- **Note**: See **Open questions** for how much the stub gives away.
+
+### `operator-overloading`
+
+- **Prerequisites**: `derived-types`
+- **Teaches**: `interface operator` for existing and new operators, `interface assignment`, and generic interfaces.
+- **Concept Exercise**: *Hyperia Forex* (`hyperia-forex`, existing story, from `csharp/hyperia-forex`): compare, add and scale currency amounts.
+- **Note**: Drop the errors for mismatched currencies, which an operator cannot report. See **Open questions** for how much the stub gives away.
+
+### `pointers`
+
+- **Prerequisites**: `derived-types`, `string-formatting`
+- **Teaches**: `pointer` and `target`, `=>` versus `=`, `associated`, `null()`, and allocating a pointer.
+- **Concept Exercise**: *Election Day* (`election-day`, existing story, from `go/election-day`): count votes through pointers.
+- **Note**: Drop the task that uses a map.
+
+### `recursion`
+
+- **Prerequisites**: `loops`
+- **Teaches**: The `recursive` keyword, the `result` clause, base cases, and recursion versus loops.
+- **Concept Exercise**: *Piper's Pie* (`pipers-pie`, existing story, from `elm/pipers-pie`): factorials and a series for pi.
+- **Note**: Drop the demand for tail recursion, which Fortran does not guarantee to optimize. Default integers overflow above `12!`, so keep the tests small. The tests cannot check that a solution recurses.
+
+### `bitwise-operations`
+
+- **Prerequisites**: `numbers`
+- **Teaches**: `iand`, `ior`, `ieor`, `not`, `shiftl`, `shiftr`, `ibset`, `ibclr`, `btest` and `popcnt`.
+- **Concept Exercise**: *Secrets* (`secrets`, existing story, from `julia/secrets`): decode a message by manipulating bits.
+
+### `complex-numbers`
+
+- **Prerequisites**: `numbers`
+- **Teaches**: The `complex` type, `cmplx` and its kind, `real` and `aimag`, `abs`, `conjg`, `atan2`, polar form, and arithmetic.
+- **Concept Exercise**: *Tracking Turntable* (`tracking-turntable`, existing story, from `julia/tracking-turntable`): rotate and move a point in the plane.
+- **Note**: The test harness cannot compare complex values, so the tests compare real and imaginary parts. Functions return a complex number, where Julia's return a pair.
+
+### `kinds`
+
+- **Prerequisites**: `string-formatting`
+- **Teaches**: Kind parameters, `iso_fortran_env` kinds such as `int64` and `real64`, literals with a kind suffix, `selected_int_kind` and `selected_real_kind`, `huge`, `tiny` and `epsilon`, and overflow.
+- **Concept Exercise**: *Hyperinflation Hits Hyperia* (`hyperinflation-hits-hyperia`, existing story, from `csharp/hyperinflation-hits-hyperia`): show very large amounts, and detect when they are too big.
+- **Note**: Integer overflow is not detected in Fortran, so solutions must check against `huge` before multiplying. C#'s `decimal` has no counterpart, so task 3 needs adapting.
+
+### `randomness`
+
+- **Prerequisites**: `arrays`, `string-formatting`
+- **Teaches**: `random_number` on scalars and arrays, scaling to a range, random integers and choices, and `random_seed`.
+- **Concept Exercise**: *Captain's Log* (`captains-log`, existing story, from `julia/captains-log`): generate random planets, ships and stardates.
+
+### `file-io`
+
+- **Prerequisites**: `string-formatting`
+- **Teaches**: `open` and `close` with `newunit`, `read` and `write` on files, `iostat` and end of file, and `inquire`.
+- **Concept Exercise**: None: docs only

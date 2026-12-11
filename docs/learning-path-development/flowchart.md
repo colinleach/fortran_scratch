@@ -1,0 +1,83 @@
+# Concept tree for the Fortran syllabus
+
+Each box is a concept exercise, and each arrow is labelled with the concept that the exercise it points to teaches.
+An arrow comes from a prerequisite concept's exercise.
+Arrows implied by a longer path are left out: if C needs A and B, and B already needs A, only the arrow from B is drawn.
+
+Green boxes have the concept and its exercise written; white boxes are still planned.
+
+The diagram is generated from `LEARNING_PATH_ROADMAP.md`, which is the source of truth, by the `flowchart` skill.
+Don't edit it by hand.
+
+Docs-only concepts have no exercise, so they don't appear, and arrows from them are left out: `file-io`.
+
+```mermaid
+graph TD
+
+start(("Start")) --basics--> basics["lasagna"]
+
+basics --booleans--> booleans["annalyns-infiltration"]
+
+booleans --numbers--> numbers["currency-exchange"]
+
+numbers --conditionals--> conditionals["cars-assemble"]
+
+conditionals --loops--> loops["interest-is-interesting"]
+
+conditionals --strings--> strings["log-levels"]
+
+strings --characters--> characters["squeaky-clean"]
+loops --characters--> characters["squeaky-clean"]
+
+strings --select-case--> select-case["blackjack"]
+
+strings --string-formatting--> string-formatting["party-robot"]
+
+loops --arrays--> arrays["elyses-enchantments"]
+
+arrays --array-operations--> array-operations["bird-watcher"]
+
+array-operations --array-masks--> array-masks["elyses-analytic-enchantments"]
+
+array-operations --multi-dimensional-arrays--> multi-dimensional-arrays["exercism-matrix"]
+
+multi-dimensional-arrays --linear-algebra--> linear-algebra["robot-revolution"]
+
+array-operations --elemental-procedures--> elemental-procedures["coordinate-transformation"]
+
+arrays --subroutines--> subroutines["lasagna-master"]
+strings --subroutines--> subroutines["lasagna-master"]
+
+subroutines --optional-arguments--> optional-arguments["lillys-lasagna-leftovers"]
+
+subroutines --allocatable-arrays--> allocatable-arrays["magician-in-training"]
+array-operations --allocatable-arrays--> allocatable-arrays["magician-in-training"]
+
+subroutines --errors--> errors["factory-sensors"]
+
+subroutines --procedure-arguments--> procedure-arguments["cheese-club"]
+multi-dimensional-arrays --procedure-arguments--> procedure-arguments["cheese-club"]
+array-masks --procedure-arguments--> procedure-arguments["cheese-club"]
+
+subroutines --derived-types--> derived-types["bandwagoner"]
+
+derived-types --type-bound-procedures--> type-bound-procedures["ellens-alien-game"]
+
+type-bound-procedures --type-extension--> type-extension["wizards-and-warriors"]
+
+derived-types --operator-overloading--> operator-overloading["hyperia-forex"]
+
+derived-types --pointers--> pointers["election-day"]
+string-formatting --pointers--> pointers["election-day"]
+
+loops --recursion--> recursion["pipers-pie"]
+
+numbers --bitwise-operations--> bitwise-operations["secrets"]
+
+numbers --complex-numbers--> complex-numbers["tracking-turntable"]
+
+string-formatting --kinds--> kinds["hyperinflation-hits-hyperia"]
+
+arrays --randomness--> randomness["captains-log"]
+string-formatting --randomness--> randomness["captains-log"]
+```
