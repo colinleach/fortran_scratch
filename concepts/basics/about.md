@@ -50,7 +50,11 @@ Functions can call each other in any order: they do not have to be defined befor
 ### Printing
 
 `print *,` followed by a list of values shows them on the screen.
-It is useful for debugging, because your output appears when you run the tests on your own computer.
+It is useful for debugging locally, because your output appears when you run the tests on your own computer.
+The website does not show this output.
+
+This track's exercises ***never*** ask you to print anything.
+Tests generally require you to return a value from a function, as described below.
 
 ## `implicit none`
 
