@@ -56,7 +56,7 @@ A ✅ marks a concept whose docs and exercise both exist, or whose docs exist fo
 - **Concept Exercise**: *Currency Exchange* (`currency-exchange`, existing story, from `julia/currency-exchange`): work out exchanged values, numbers of bills and leftovers.
 - **Note**: The exercise must not need `if`, since `conditionals` comes later. Use `double precision`, which the test harness compares sensibly. Other kinds are left to `kinds`.
 
-### `conditionals`
+### `conditionals` ✅
 
 - **Prerequisites**: `numbers`
 - **Teaches**: Comparison operators (`==`, `/=`, `<`, `<=`, `>`, `>=`), and `if` as a block with `else if` and `else`, and as a one-line statement.

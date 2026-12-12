@@ -24,6 +24,7 @@ booleans --numbers--> numbers["currency-exchange"]
 style numbers fill:#0f0
 
 numbers --conditionals--> conditionals["cars-assemble"]
+style conditionals fill:#0f0
 
 conditionals --loops--> loops["interest-is-interesting"]
 
