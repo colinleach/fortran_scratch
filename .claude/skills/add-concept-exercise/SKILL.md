@@ -62,9 +62,12 @@ In `exercises/concept/<slug>/`, where `<snake>` is the slug with `-` replaced by
     implicit none
 
     ! Task 1: <task title>
-    call assert_equal(40, expected_minutes(), "1. expected minutes in the oven")
+    call set_task(1)
+    call assert_equal(40, expected_minutes(), "expected minutes in the oven")
 
-    ! Task 2: ...
+    ! Task 2: <task title>
+    call set_task(2)
+    ...
 
     call test_report()
 
@@ -72,7 +75,8 @@ In `exercises/concept/<slug>/`, where `<snake>` is the slug with `-` replaced by
   ```
 
   The expected value comes first.
-  Start each description with its task number, keep it under about 70 characters, and use no double quotes or backslashes in it.
+  Call `set_task(n)` before the tests of task `n`, so the website shows each test under its task.
+  Leave the task number out of the descriptions, and keep each under about 70 characters.
   Aim for 3 or more tests per task, including edge cases from the instructions.
   Code in the test program, outside the `assert_equal` calls, must not crash on the stub's placeholders.
 - `.docs/introduction.md.tpl`: exactly these lines, which pull in the concept's `introduction.md`:
@@ -129,6 +133,7 @@ Report which checks ran and their results; if one could not run, say so, and nev
    ```
 
    Where Docker is available, also run `bin/verify-exercises-in-docker <slug>`, which uses the real test runner.
+   Until `set_task` is merged into `TesterMain.f90` upstream, this fails to compile the tests; say so in the summary rather than treating it as a fault in the exercise.
 
 3. The stub compiles, runs to the end, and fails cleanly.
    Copy `$dir/$snake.f90` over `$tmp/$snake.f90`, and run `make -C "$tmp"` again: the output should end with `Test summary: N of M tests failed`, with no backtrace.
@@ -136,7 +141,7 @@ Report which checks ran and their results; if one could not run, say so, and nev
 
 4. The exercise is accretive: for each task K, a solution with tasks 1..K done and the rest still stubs passes every test for tasks 1..K.
    Write each partial solution to `$tmp/$snake.f90`, never over the stub.
-   All tests run even when some fail, so check that every listed failure is for a task after K.
+   All tests run even when some fail, so check that every listed failure is for a task after K: failures are listed under `Task N:` headings.
 
 5. Each example in the instructions gives the result shown, with the exemplar.
 

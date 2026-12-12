@@ -1,5 +1,16 @@
-# Running tests locally
+# Improving test output
 
-Exercism's `fortran-test-runner` recently simplied testing in Docker. The changes are summarized in `test-runner-changes.md`, and the PR is https://github.com/exercism/fortran-test-runner/pull/82
+The Lasagna exercise runs in Exercism's online editor, but test output looks horrible.
 
-With this context, review this `fortran` repo to see if there are similar changes we should make, to speed and simplify how students run exercise tests on their local machines.
+This is the output from the final test:
+
+```
+Test 12: 4. total time: four layers, not yet in oven
+```
+
+Tests should be grouped by task ID.
+
+We recently made similar changes to the Scheme track.
+See scheme PRs #423 and #434, scheme-test-runner PR #82.
+
+Suggest how to fix Fortran test output.

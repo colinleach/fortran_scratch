@@ -89,11 +89,18 @@ Its limits shape what an exercise can ask for:
 - Strings are compared with `==`, which ignores trailing blanks; test `len` separately where it matters.
 - All tests run, even after failures. But a compile error, such as a procedure missing from the stub, fails everything; and a crash or `error stop` ends the run and leaves the website's `results.json` incomplete.
   Tests therefore cannot check that a solution stops with an error.
-- In the JSON for the website, a test's name (`Test N: ` and the description) and its failure message are cut to 80 characters, and quotes and backslashes are not escaped, so keep `"` and `\` out of descriptions.
-- It reports no task numbers, so the website cannot show which task of a concept exercise a test belongs to.
+- In the JSON for the website, a failure message is cut to 80 characters.
+  Names are not cut, and quotes and backslashes are escaped.
+- A concept exercise's tests call `set_task(n)` before the tests of task `n`.
+  Each test's JSON entry then gets a `task_id`, so the website shows it under its task; its name is the description alone, without `Test N: `; and `results.json` uses version 3 of the interface.
+  Locally, the first failure in a task prints a `Task N:` heading.
+  Practice exercises do not call it, and get version 2 with `Test N: ` names.
+- A test's `test_code` in the JSON is only a copy of its name, though concept exercises need the code that ran, since students cannot see their tests.
+  The plan is for the test runner to fill it in from the test file.
 
 The test runner's Docker image downloads `TesterMain.f90` from `exercism/fortran` `main` when it is built, and ignores the copy in the exercise.
 So a change to it here works locally, but not in `bin/verify-exercises-in-docker` or on the website until it is merged upstream and the image is rebuilt.
+Until `set_task` is merged upstream, concept exercises fail to compile in `bin/verify-exercises-in-docker`.
 
 ### Concept exercises and concepts
 
@@ -110,7 +117,7 @@ The tooling is not fully ready for them:
 
 - `bin/verify-exercises` and the root `CMakeLists.txt` cover only `exercises/practice/`.
 - `.gitignore` covers build output (`*.o`, `run_tests`) only in `exercises/practice/`.
-- `TesterMain.f90` and the test runner need to report task numbers (see above).
+- `set_task` in `TesterMain.f90` is only in this repository, and the test runner does not yet fill in `test_code` (see above).
 
 ### Test generation
 

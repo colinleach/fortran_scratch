@@ -81,7 +81,8 @@ If a check cannot run, say so; never report it as passed.
 #### C. Tests
 
 - The test program uses `TesterMain` and the exercise's module, tests the tasks in order, and ends with `call test_report()`.
-- Every description starts with its task number, is under about 70 characters, and has no double quotes or backslashes.
+- Each task's tests follow a `call set_task(n)` with the task's number, and every test belongs to a task.
+- No description starts with its task number, and each is under about 70 characters.
 - The expected value comes first in every `assert_equal`.
 - Every task, and every example in the instructions, is covered.
 - Edge cases (zero, negative numbers, empty strings or arrays, and so on) and any documented error results are tested.
