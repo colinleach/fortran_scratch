@@ -18,6 +18,7 @@ start(("Start")) --basics--> basics["lasagna"]
 style basics fill:#0f0
 
 basics --booleans--> booleans["annalyns-infiltration"]
+style booleans fill:#0f0
 
 booleans --numbers--> numbers["currency-exchange"]
 

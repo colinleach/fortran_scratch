@@ -42,7 +42,7 @@ A ✅ marks a concept whose docs and exercise both exist, or whose docs exist fo
 - **Concept Exercise**: *Lasagna* (`lasagna`, existing story, from `julia/lasagna`): compute preparation, remaining and total cooking times with simple functions.
 - **Note**: The stub declares every function, since a missing one is a compile error.
 
-### `booleans`
+### `booleans` ✅
 
 - **Prerequisites**: `basics`
 - **Teaches**: The `logical` type, `.true.` and `.false.`, and `.and.`, `.or.`, `.not.`, `.eqv.` and `.neqv.`, with their precedence.
