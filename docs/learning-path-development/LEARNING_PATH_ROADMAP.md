@@ -49,7 +49,7 @@ A ✅ marks a concept whose docs and exercise both exist, or whose docs exist fo
 - **Concept Exercise**: *Annalyn's Infiltration* (`annalyns-infiltration`, existing story, from `julia/annalyns-infiltration`): decide which rescue actions are possible from logical flags.
 - **Note**: Any placeholder passes some of the tests, since there are only two values.
 
-### `numbers`
+### `numbers` ✅
 
 - **Prerequisites**: `booleans`
 - **Teaches**: `integer`, `real` and `double precision`, and literals such as `1.5d0`; mixed arithmetic and integer division; `**`; `mod` and `modulo`; conversion with `int`, `nint`, `floor`, `ceiling`, `real` and `dble`; `abs`, `min`, `max` and `sqrt`.

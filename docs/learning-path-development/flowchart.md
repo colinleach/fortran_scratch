@@ -21,6 +21,7 @@ basics --booleans--> booleans["annalyns-infiltration"]
 style booleans fill:#0f0
 
 booleans --numbers--> numbers["currency-exchange"]
+style numbers fill:#0f0
 
 numbers --conditionals--> conditionals["cars-assemble"]
 
