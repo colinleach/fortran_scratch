@@ -171,12 +171,12 @@ A ✅ marks a concept whose docs and exercise both exist, or whose docs exist fo
 - **Concept Exercise**: *Cheese Club* (`cheese-club`, existing story, from `julia/cheese-club`): classify customers by applying functions to their ratings.
 - **Note**: See **Open questions**: this exercise is a weak fit. The concept's docs are written (2026-12-13), but its exercise is deferred until more of the syllabus is in place, so the entry has no ✅ yet. No other concept lists it as a prerequisite.
 
-### `derived-types`
+### `derived-types` ✅
 
 - **Prerequisites**: `subroutines`
 - **Teaches**: Defining a `type`, components and default values, structure constructors, `%` access, nested types, and types as arguments and results.
 - **Concept Exercise**: *Bandwagoner* (`bandwagoner`, existing story, from `fsharp/bandwagoner`): model basketball teams and coaches.
-- **Note**: The stub contains empty types, and the tests use only the student's procedures (see **Open questions**).
+- **Note**: The stub contains empty types, and the tests use only the student's procedures (see **Open questions**). So each of tasks 1 to 3 defines one type, with a `create_` function and a function that reads it (`describe_coach`, `win_percentage`, `describe_team`); `replace_coach` is a subroutine with an `intent(inout)` team, and `is_same_team` compares every component, since `==` does not work on derived types.
 
 ### `type-bound-procedures`
 

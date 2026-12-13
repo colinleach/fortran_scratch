@@ -79,6 +79,7 @@ multi-dimensional-arrays --procedure-arguments--> procedure-arguments["cheese-cl
 array-masks --procedure-arguments--> procedure-arguments["cheese-club"]
 
 subroutines --derived-types--> derived-types["bandwagoner"]
+style derived-types fill:#0f0
 
 derived-types --type-bound-procedures--> type-bound-procedures["ellens-alien-game"]
 
