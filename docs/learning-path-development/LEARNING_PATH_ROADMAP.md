@@ -23,9 +23,11 @@ The `add-concept` and `add-concept-exercise` skills read it.
   The `numbers` exercise cannot use any branching.
 - **Derived types in stubs (decided, 2026-12-11)**: the stub of `bandwagoner` contains an empty type for the student to fill in, since a missing type is a compile error, which fails every test.
   Its tests therefore go through the student's procedures, and never read components directly.
-- **Stubs for `type-bound-procedures`, `type-extension` and `operator-overloading` (undecided)**: a test that calls `alien%hit()`, or adds two amounts with `+`, does not compile unless the stub already declares the binding or the operator.
+- **Stubs for `type-bound-procedures`, `type-extension` and `operator-overloading`**: a test that calls `alien%hit()`, or adds two amounts with `+`, does not compile unless the stub already declares the binding or the operator.
   But writing those declarations is much of what these concepts teach.
-  Decide how much each stub gives away before writing the first of them.
+  - `type-bound-procedures` (decided, 2026-12-13): the stub declares the type with its `contains` section and every binding, and each procedure with its passed-object `class` argument and intents.
+    The student adds the components, `private` ones included, and writes the bodies; the concept's docs teach writing bindings.
+  - `type-extension` and `operator-overloading` (undecided): decide how much each stub gives away before writing it.
 - **`procedure-arguments` with `cheese-club` (undecided)**: the weakest match between a concept and its exercise.
   Look again for a better story before writing it.
   The concept's docs are written; the exercise is deferred until more of the syllabus is in place, so later concept cycles skip this entry.
@@ -178,12 +180,12 @@ A ✅ marks a concept whose docs and exercise both exist, or whose docs exist fo
 - **Concept Exercise**: *Bandwagoner* (`bandwagoner`, existing story, from `fsharp/bandwagoner`): model basketball teams and coaches.
 - **Note**: The stub contains empty types, and the tests use only the student's procedures (see **Open questions**). So each of tasks 1 to 3 defines one type, with a `create_` function and a function that reads it (`describe_coach`, `win_percentage`, `describe_team`); `replace_coach` is a subroutine with an `intent(inout)` team, and `is_same_team` compares every component, since `==` does not work on derived types.
 
-### `type-bound-procedures`
+### `type-bound-procedures` ✅
 
 - **Prerequisites**: `derived-types`
 - **Teaches**: Procedures bound to a type, the passed-object argument with `class`, calling with `%`, and `private` components.
 - **Concept Exercise**: *Ellen's Alien Game* (`ellens-alien-game`, existing story, from `cpp/ellens-alien-game`): model aliens that can be hit and teleported.
-- **Note**: See **Open questions** for how much the stub gives away.
+- **Note**: The stub declares the bindings and the passed objects (see **Open questions**); the tests read the private coordinates through `get_coordinates`.
 
 ### `type-extension`
 

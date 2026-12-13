@@ -82,6 +82,7 @@ subroutines --derived-types--> derived-types["bandwagoner"]
 style derived-types fill:#0f0
 
 derived-types --type-bound-procedures--> type-bound-procedures["ellens-alien-game"]
+style type-bound-procedures fill:#0f0
 
 type-bound-procedures --type-extension--> type-extension["wizards-and-warriors"]
 
