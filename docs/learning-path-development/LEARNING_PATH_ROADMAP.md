@@ -28,6 +28,7 @@ The `add-concept` and `add-concept-exercise` skills read it.
   Decide how much each stub gives away before writing the first of them.
 - **`procedure-arguments` with `cheese-club` (undecided)**: the weakest match between a concept and its exercise.
   Look again for a better story before writing it.
+  The concept's docs are written; the exercise is deferred until more of the syllabus is in place, so later concept cycles skip this entry.
 
 Sorting, sets, dictionaries, dates and regular expressions are left out, since Fortran has little or no built-in support for them.
 
@@ -168,7 +169,7 @@ A ✅ marks a concept whose docs and exercise both exist, or whose docs exist fo
 - **Prerequisites**: `subroutines`, `multi-dimensional-arrays`, `array-masks`
 - **Teaches**: Passing procedures as arguments, `interface` blocks, abstract interfaces and the `procedure` declaration.
 - **Concept Exercise**: *Cheese Club* (`cheese-club`, existing story, from `julia/cheese-club`): classify customers by applying functions to their ratings.
-- **Note**: See **Open questions**: this exercise is a weak fit.
+- **Note**: See **Open questions**: this exercise is a weak fit. The concept's docs are written (2026-12-13), but its exercise is deferred until more of the syllabus is in place, so the entry has no ✅ yet. No other concept lists it as a prerequisite.
 
 ### `derived-types`
 
