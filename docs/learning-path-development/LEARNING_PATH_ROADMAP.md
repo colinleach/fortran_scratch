@@ -83,7 +83,7 @@ A ✅ marks a concept whose docs and exercise both exist, or whose docs exist fo
 - **Concept Exercise**: *Squeaky Clean* (`squeaky-clean`, existing story, from `julia/squeaky-clean`): clean up identifiers character by character, and check with `verify` whether one is clean.
 - **Note**: Drop the Greek letters, which are outside ASCII.
 
-### `select-case`
+### `select-case` ✅
 
 - **Prerequisites**: `strings`
 - **Teaches**: `select case` on integers, characters and logicals, with lists and ranges of values and `case default`.

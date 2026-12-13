@@ -37,6 +37,7 @@ loops --characters--> characters["squeaky-clean"]
 style characters fill:#0f0
 
 strings --select-case--> select-case["blackjack"]
+style select-case fill:#0f0
 
 strings --string-formatting--> string-formatting["party-robot"]
 
