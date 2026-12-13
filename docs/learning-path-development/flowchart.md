@@ -72,6 +72,7 @@ array-operations --allocatable-arrays--> allocatable-arrays["magician-in-trainin
 style allocatable-arrays fill:#0f0
 
 subroutines --errors--> errors["factory-sensors"]
+style errors fill:#0f0
 
 subroutines --procedure-arguments--> procedure-arguments["cheese-club"]
 multi-dimensional-arrays --procedure-arguments--> procedure-arguments["cheese-club"]

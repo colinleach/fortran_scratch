@@ -156,12 +156,12 @@ A ✅ marks a concept whose docs and exercise both exist, or whose docs exist fo
 - **Concept Exercise**: *Magician in Training* (`magician-in-training`, existing story, from `swift/magician-in-training`): insert and remove cards.
 - **Note**: Positions are 1-based. Swift's get and set tasks are already in `elyses-enchantments`, so they are dropped; the subroutines change the stack in place; `high_cards` (an allocatable result) and `clear_stack` (`allocated` and `deallocate`) are new. `move_alloc` is in `about.md` only.
 
-### `errors`
+### `errors` ✅
 
 - **Prerequisites**: `subroutines`
 - **Teaches**: Reporting errors through status and message arguments, `stat`, `errmsg` and `iostat`, named constants for error codes, and `error stop`.
 - **Concept Exercise**: *Factory Sensors* (`factory-sensors`, existing story, from `julia/factory-sensors`): check sensors and report problems.
-- **Note**: Fortran has no exceptions, and tests cannot check for `error stop`, so that is in `about.md` only.
+- **Note**: Fortran has no exceptions, and tests cannot check for `error stop`, so that is in `about.md` only, as are `stat`, `errmsg` and `iostat`, whose statements come from concepts that are not prerequisites. Julia's exceptions become named status codes; a broken sensor reports a temperature below -273; task 3 is a `status_message` function instead of a custom exception type.
 
 ### `procedure-arguments`
 
