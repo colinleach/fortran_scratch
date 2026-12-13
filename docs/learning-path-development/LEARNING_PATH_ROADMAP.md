@@ -135,11 +135,12 @@ A ✅ marks a concept whose docs and exercise both exist, or whose docs exist fo
 - **Concept Exercise**: *Coordinate Transformation* (`coordinate-transformation`, existing story, from `r/coordinate-transformation`): scale and translate coordinates.
 - **Note**: R's tasks 3 and 4 return closures, which Fortran lacks: task 3 is an elemental function that translates and then scales, and task 4 is a pure `distance` function. Avoid the name `scale`, which is an intrinsic function.
 
-### `subroutines`
+### `subroutines` ✅
 
 - **Prerequisites**: `arrays`, `strings`
 - **Teaches**: `subroutine` and `call`, `intent(in)`, `intent(out)` and `intent(inout)`, returning several results, changing an argument in place, and when to prefer a function.
 - **Concept Exercise**: *Lasagna Master* (`lasagna-master`, existing story, from `go/lasagna-master`): compute quantities, add an ingredient and scale a recipe.
+- **Note**: Task 1 is a function, to contrast with three subroutines; Go's default of 2 minutes is left to `optional-arguments`. Task 4 fills an `intent(out)` array that the caller declares, rather than returning a new one.
 
 ### `optional-arguments`
 
@@ -151,7 +152,7 @@ A ✅ marks a concept whose docs and exercise both exist, or whose docs exist fo
 ### `allocatable-arrays`
 
 - **Prerequisites**: `subroutines`, `array-operations`
-- **Teaches**: `allocatable`, `allocate` and `deallocate`, `allocated`, reallocation on assignment, growing an array with a constructor such as `[a, x]`, and `move_alloc`.
+- **Teaches**: `allocatable`, `allocate` and `deallocate`, `allocated`, allocatable arguments, reallocation on assignment, growing an array with a constructor such as `[a, x]`, and `move_alloc`.
 - **Concept Exercise**: *Magician in Training* (`magician-in-training`, existing story, from `swift/magician-in-training`): insert and remove cards.
 - **Note**: Change positions from 0-based to 1-based.
 

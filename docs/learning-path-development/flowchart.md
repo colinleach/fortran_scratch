@@ -62,6 +62,7 @@ style elemental-procedures fill:#0f0
 
 arrays --subroutines--> subroutines["lasagna-master"]
 strings --subroutines--> subroutines["lasagna-master"]
+style subroutines fill:#0f0
 
 subroutines --optional-arguments--> optional-arguments["lillys-lasagna-leftovers"]
 
