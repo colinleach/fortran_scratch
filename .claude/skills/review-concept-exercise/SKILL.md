@@ -84,6 +84,8 @@ If a check cannot run, say so; never report it as passed.
 - Each task's tests follow a `call set_task(n)` with the task's number, and every test belongs to a task.
 - No description starts with its task number, and each is under about 70 characters.
 - The expected value comes first in every `assert_equal`.
+- The test program declares no name that a student's module might also declare, such as `tab` or `rate`: `use <snake>` would bring in both, and the clash is a compile error that fails every test.
+  Check that the exemplar's module names do not clash, and think of names a student might choose.
 - Every task, and every example in the instructions, is covered.
 - Edge cases (zero, negative numbers, empty strings or arrays, and so on) and any documented error results are tested.
 - The comparison really tests the value: `assert_equal` ignores trailing blanks in strings, and its tolerance for default `real` is so small that the comparison is nearly exact (see **The test harness** in `CLAUDE.md`).

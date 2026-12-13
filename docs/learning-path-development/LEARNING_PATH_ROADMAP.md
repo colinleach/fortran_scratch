@@ -76,11 +76,11 @@ A ✅ marks a concept whose docs and exercise both exist, or whose docs exist fo
 - **Concept Exercise**: *Log Levels* (`log-levels`, existing story, from `julia/log-levels`): extract and reformat parts of log lines.
 - **Note**: Fortran has no function to change case, so the log level is returned unchanged. `assert_equal` ignores trailing blanks, so test `len` where trimming matters.
 
-### `characters`
+### `characters` ✅
 
 - **Prerequisites**: `strings`, `loops`
 - **Teaches**: Looping over the characters of a string, `iachar` and `achar`, comparing characters, changing case by arithmetic, and `scan` and `verify`.
-- **Concept Exercise**: *Squeaky Clean* (`squeaky-clean`, existing story, from `julia/squeaky-clean`): clean up identifiers character by character.
+- **Concept Exercise**: *Squeaky Clean* (`squeaky-clean`, existing story, from `julia/squeaky-clean`): clean up identifiers character by character, and check with `verify` whether one is clean.
 - **Note**: Drop the Greek letters, which are outside ASCII.
 
 ### `select-case`

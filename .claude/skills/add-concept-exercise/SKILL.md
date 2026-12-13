@@ -79,6 +79,8 @@ In `exercises/concept/<slug>/`, where `<snake>` is the slug with `-` replaced by
   Leave the task number out of the descriptions, and keep each under about 70 characters.
   Aim for 3 or more tests per task, including edge cases from the instructions.
   Code in the test program, outside the `assert_equal` calls, must not crash on the stub's placeholders.
+  Declare nothing in the test program that a student's module might also declare: `use <snake>` brings in every public name of the student's module, and a name in both is a compile error, which fails every test.
+  Write values inline instead, such as `achar(9)` for a tab; where a declaration cannot be avoided, give it a name no student would choose, such as `test_tab`.
 - `.docs/introduction.md.tpl`: exactly these lines, which pull in the concept's `introduction.md`:
 
   ```markdown
