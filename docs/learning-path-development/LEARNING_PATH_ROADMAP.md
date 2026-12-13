@@ -149,12 +149,12 @@ A ✅ marks a concept whose docs and exercise both exist, or whose docs exist fo
 - **Concept Exercise**: *Lilly's Lasagna Leftovers* (`lillys-lasagna-leftovers`, existing story, from `common-lisp/lillys-lasagna-leftovers`): cooking times with optional settings.
 - **Note**: The Common Lisp tasks that use rest arguments, or tell `nil` from an absent argument, do not fit Fortran: task 1 gets an optional time per layer instead, and the keyword-or-number task is dropped. Task 4, `share_leftovers`, is new, for an optional `intent(out)` argument.
 
-### `allocatable-arrays`
+### `allocatable-arrays` ✅
 
 - **Prerequisites**: `subroutines`, `array-operations`
 - **Teaches**: `allocatable`, `allocate` and `deallocate`, `allocated`, allocatable arguments, reallocation on assignment, growing an array with a constructor such as `[a, x]`, and `move_alloc`.
 - **Concept Exercise**: *Magician in Training* (`magician-in-training`, existing story, from `swift/magician-in-training`): insert and remove cards.
-- **Note**: Change positions from 0-based to 1-based.
+- **Note**: Positions are 1-based. Swift's get and set tasks are already in `elyses-enchantments`, so they are dropped; the subroutines change the stack in place; `high_cards` (an allocatable result) and `clear_stack` (`allocated` and `deallocate`) are new. `move_alloc` is in `about.md` only.
 
 ### `errors`
 

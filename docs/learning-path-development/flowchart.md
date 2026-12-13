@@ -69,6 +69,7 @@ style optional-arguments fill:#0f0
 
 subroutines --allocatable-arrays--> allocatable-arrays["magician-in-training"]
 array-operations --allocatable-arrays--> allocatable-arrays["magician-in-training"]
+style allocatable-arrays fill:#0f0
 
 subroutines --errors--> errors["factory-sensors"]
 
