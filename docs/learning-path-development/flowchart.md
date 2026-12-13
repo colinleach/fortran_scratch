@@ -58,6 +58,7 @@ multi-dimensional-arrays --linear-algebra--> linear-algebra["robot-revolution"]
 style linear-algebra fill:#0f0
 
 array-operations --elemental-procedures--> elemental-procedures["coordinate-transformation"]
+style elemental-procedures fill:#0f0
 
 arrays --subroutines--> subroutines["lasagna-master"]
 strings --subroutines--> subroutines["lasagna-master"]

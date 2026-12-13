@@ -128,12 +128,12 @@ A ✅ marks a concept whose docs and exercise both exist, or whose docs exist fo
 - **Concept Exercise**: *Robot Revolution* (`robot-revolution`, existing story, from `julia/robot-revolution`): orient and rotate a robot.
 - **Note**: The test harness cannot compare real arrays, so the tests compare within a tolerance and pass a logical.
 
-### `elemental-procedures`
+### `elemental-procedures` ✅
 
 - **Prerequisites**: `array-operations`
 - **Teaches**: `pure` and `elemental` functions, what they may not do, and calling them on scalars and on whole arrays.
 - **Concept Exercise**: *Coordinate Transformation* (`coordinate-transformation`, existing story, from `r/coordinate-transformation`): scale and translate coordinates.
-- **Note**: R's tasks 3 and 4 return closures, which Fortran lacks; replace them with elemental functions that combine scaling and translation. Avoid the name `scale`, which is an intrinsic function.
+- **Note**: R's tasks 3 and 4 return closures, which Fortran lacks: task 3 is an elemental function that translates and then scales, and task 4 is a pure `distance` function. Avoid the name `scale`, which is an intrinsic function.
 
 ### `subroutines`
 
