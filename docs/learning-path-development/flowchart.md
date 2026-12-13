@@ -43,6 +43,7 @@ strings --string-formatting--> string-formatting["party-robot"]
 style string-formatting fill:#0f0
 
 loops --arrays--> arrays["elyses-enchantments"]
+style arrays fill:#0f0
 
 arrays --array-operations--> array-operations["bird-watcher"]
 

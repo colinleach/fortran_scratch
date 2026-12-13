@@ -95,11 +95,11 @@ A ✅ marks a concept whose docs and exercise both exist, or whose docs exist fo
 - **Teaches**: Writing to a string (an internal `write`), format strings with `a`, `i`, `f` and `x` descriptors, leading zeros (`i3.3`), minimum width (`i0`, `f0.1`), and reading numbers from a string.
 - **Concept Exercise**: *Party Robot* (`party-robot`, existing story, from `go/party-robot`): format greetings and directions, and read a table number.
 
-### `arrays`
+### `arrays` ✅
 
 - **Prerequisites**: `loops`
 - **Teaches**: Array constructors, 1-based indexing, declaring explicit-shape and assumed-shape arrays, `size`, sections such as `a(2:4)`, looping over an array, and functions that return an array.
-- **Concept Exercise**: *Elyse's Enchantments* (`elyses-enchantments`, existing story, from `julia/elyses-enchantments`): manage a fixed-size stack of cards.
+- **Concept Exercise**: *Elyse's Enchantments* (`elyses-enchantments`, existing story, from `julia/elyses-enchantments`): manage a fixed-size stack of cards, returning a changed copy where the Scheme version changes the stack in place.
 - **Note**: Follow the adaptation already made in `../scheme_scratch/` for fixed-length vectors; inserting and removing cards is left to `allocatable-arrays`.
 
 ### `array-operations`
