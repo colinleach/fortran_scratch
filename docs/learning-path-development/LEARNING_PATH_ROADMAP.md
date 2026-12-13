@@ -121,10 +121,10 @@ A ✅ marks a concept whose docs and exercise both exist, or whose docs exist fo
 - **Teaches**: Matrices, `reshape`, column-major order, `shape` and `size` with `dim`, row and column sections, reductions along a dimension, `transpose`, and `spread`.
 - **Concept Exercise**: *Exercism Matrix* (`exercism-matrix`, existing story, from `julia/exercism-matrix`): build and transform a pixel logo; rendering it as a string is replaced by `transpose`.
 
-### `linear-algebra`
+### `linear-algebra` ✅
 
 - **Prerequisites**: `multi-dimensional-arrays`
-- **Teaches**: `dot_product`, `matmul`, `transpose`, `norm2`, and rotation matrices with `sin` and `cos`.
+- **Teaches**: `dot_product`, `matmul`, `norm2`, rotation matrices with `sin` and `cos`, and comparing with a tolerance; `transpose` with `matmul` is in `about.md` only.
 - **Concept Exercise**: *Robot Revolution* (`robot-revolution`, existing story, from `julia/robot-revolution`): orient and rotate a robot.
 - **Note**: The test harness cannot compare real arrays, so the tests compare within a tolerance and pass a logical.
 

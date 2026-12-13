@@ -55,6 +55,7 @@ array-operations --multi-dimensional-arrays--> multi-dimensional-arrays["exercis
 style multi-dimensional-arrays fill:#0f0
 
 multi-dimensional-arrays --linear-algebra--> linear-algebra["robot-revolution"]
+style linear-algebra fill:#0f0
 
 array-operations --elemental-procedures--> elemental-procedures["coordinate-transformation"]
 
