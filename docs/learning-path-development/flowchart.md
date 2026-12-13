@@ -27,6 +27,7 @@ numbers --conditionals--> conditionals["cars-assemble"]
 style conditionals fill:#0f0
 
 conditionals --loops--> loops["interest-is-interesting"]
+style loops fill:#0f0
 
 conditionals --strings--> strings["log-levels"]
 

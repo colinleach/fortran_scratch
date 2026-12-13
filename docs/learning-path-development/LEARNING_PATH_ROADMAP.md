@@ -62,11 +62,11 @@ A ✅ marks a concept whose docs and exercise both exist, or whose docs exist fo
 - **Teaches**: Comparison operators (`==`, `/=`, `<`, `<=`, `>`, `>=`), and `if` as a block with `else if` and `else`, and as a one-line statement.
 - **Concept Exercise**: *Cars, Assemble!* (`cars-assemble`, existing story, from `julia/cars-assemble`): compute success rates and production by speed band.
 
-### `loops`
+### `loops` ✅
 
 - **Prerequisites**: `conditionals`
 - **Teaches**: Counted `do` loops with a step, `do while`, endless `do`, `exit` and `cycle`, and named loops.
-- **Concept Exercise**: *Interest is Interesting* (`interest-is-interesting`, existing story, from `csharp/interest-is-interesting`): compute interest, and the years needed to reach a balance.
+- **Concept Exercise**: *Interest is Interesting* (`interest-is-interesting`, existing story, from `csharp/interest-is-interesting`): compute interest, the balance after some years, and the years needed to reach a balance.
 - **Note**: Chosen over `julia/mixed-juices`, which needs arrays.
 
 ### `strings`
