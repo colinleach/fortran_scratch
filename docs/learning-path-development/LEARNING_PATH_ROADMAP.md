@@ -102,11 +102,11 @@ A ✅ marks a concept whose docs and exercise both exist, or whose docs exist fo
 - **Concept Exercise**: *Elyse's Enchantments* (`elyses-enchantments`, existing story, from `julia/elyses-enchantments`): manage a fixed-size stack of cards, returning a changed copy where the Scheme version changes the stack in place.
 - **Note**: Follow the adaptation already made in `../scheme_scratch/` for fixed-length vectors; inserting and removing cards is left to `allocatable-arrays`.
 
-### `array-operations`
+### `array-operations` ✅
 
 - **Prerequisites**: `arrays`
 - **Teaches**: Whole-array arithmetic and comparison, and `sum`, `product`, `maxval`, `minval`, `maxloc`, `minloc`, `any`, `all` and `count`.
-- **Concept Exercise**: *Bird Watcher* (`bird-watcher`, existing story, from `julia/bird-watcher`): summarize daily bird counts without loops.
+- **Concept Exercise**: *Bird Watcher* (`bird-watcher`, existing story, from `julia/bird-watcher`): summarize daily bird counts without loops, and find the busiest day.
 - **Note**: Incrementing today's count returns a new array, since `subroutines` comes later.
 
 ### `array-masks`

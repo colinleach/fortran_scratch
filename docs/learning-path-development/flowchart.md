@@ -46,6 +46,7 @@ loops --arrays--> arrays["elyses-enchantments"]
 style arrays fill:#0f0
 
 arrays --array-operations--> array-operations["bird-watcher"]
+style array-operations fill:#0f0
 
 array-operations --array-masks--> array-masks["elyses-analytic-enchantments"]
 
