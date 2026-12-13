@@ -69,7 +69,7 @@ A ✅ marks a concept whose docs and exercise both exist, or whose docs exist fo
 - **Concept Exercise**: *Interest is Interesting* (`interest-is-interesting`, existing story, from `csharp/interest-is-interesting`): compute interest, the balance after some years, and the years needed to reach a balance.
 - **Note**: Chosen over `julia/mixed-juices`, which needs arrays.
 
-### `strings`
+### `strings` ✅
 
 - **Prerequisites**: `conditionals`
 - **Teaches**: `character` variables with fixed, assumed (`len=*`) and deferred (`len=:`, `allocatable`) length, blank padding and truncation, `//`, substrings, `len`, `len_trim`, `trim`, `adjustl` and `index`.

@@ -30,6 +30,7 @@ conditionals --loops--> loops["interest-is-interesting"]
 style loops fill:#0f0
 
 conditionals --strings--> strings["log-levels"]
+style strings fill:#0f0
 
 strings --characters--> characters["squeaky-clean"]
 loops --characters--> characters["squeaky-clean"]
