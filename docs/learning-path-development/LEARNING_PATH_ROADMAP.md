@@ -115,11 +115,11 @@ A ✅ marks a concept whose docs and exercise both exist, or whose docs exist fo
 - **Teaches**: Logical masks, `pack`, `merge`, `where`, `findloc`, and the `mask` argument of `sum`, `count` and others.
 - **Concept Exercise**: *Elyse's Analytic Enchantments* (`elyses-analytic-enchantments`, existing story, from `r/elyses-analytic-enchantments`): search, filter, add up and change a stack of cards.
 
-### `multi-dimensional-arrays`
+### `multi-dimensional-arrays` ✅
 
 - **Prerequisites**: `array-operations`
 - **Teaches**: Matrices, `reshape`, column-major order, `shape` and `size` with `dim`, row and column sections, reductions along a dimension, `transpose`, and `spread`.
-- **Concept Exercise**: *Exercism Matrix* (`exercism-matrix`, existing story, from `julia/exercism-matrix`): build and transform a pixel logo.
+- **Concept Exercise**: *Exercism Matrix* (`exercism-matrix`, existing story, from `julia/exercism-matrix`): build and transform a pixel logo; rendering it as a string is replaced by `transpose`.
 
 ### `linear-algebra`
 

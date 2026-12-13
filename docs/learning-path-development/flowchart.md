@@ -52,6 +52,7 @@ array-operations --array-masks--> array-masks["elyses-analytic-enchantments"]
 style array-masks fill:#0f0
 
 array-operations --multi-dimensional-arrays--> multi-dimensional-arrays["exercism-matrix"]
+style multi-dimensional-arrays fill:#0f0
 
 multi-dimensional-arrays --linear-algebra--> linear-algebra["robot-revolution"]
 
