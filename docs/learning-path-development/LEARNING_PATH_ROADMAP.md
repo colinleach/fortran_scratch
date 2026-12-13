@@ -89,11 +89,11 @@ A ✅ marks a concept whose docs and exercise both exist, or whose docs exist fo
 - **Teaches**: `select case` on integers, characters and logicals, with lists and ranges of values and `case default`.
 - **Concept Exercise**: *Blackjack* (`blackjack`, existing story, from `r/blackjack`): find card values and choose the first move.
 
-### `string-formatting`
+### `string-formatting` ✅
 
 - **Prerequisites**: `strings`
 - **Teaches**: Writing to a string (an internal `write`), format strings with `a`, `i`, `f` and `x` descriptors, leading zeros (`i3.3`), minimum width (`i0`, `f0.1`), and reading numbers from a string.
-- **Concept Exercise**: *Party Robot* (`party-robot`, existing story, from `go/party-robot`): format greetings and directions.
+- **Concept Exercise**: *Party Robot* (`party-robot`, existing story, from `go/party-robot`): format greetings and directions, and read a table number.
 
 ### `arrays`
 
