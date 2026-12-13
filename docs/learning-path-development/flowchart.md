@@ -49,6 +49,7 @@ arrays --array-operations--> array-operations["bird-watcher"]
 style array-operations fill:#0f0
 
 array-operations --array-masks--> array-masks["elyses-analytic-enchantments"]
+style array-masks fill:#0f0
 
 array-operations --multi-dimensional-arrays--> multi-dimensional-arrays["exercism-matrix"]
 

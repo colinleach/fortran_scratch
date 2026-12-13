@@ -109,11 +109,11 @@ A ✅ marks a concept whose docs and exercise both exist, or whose docs exist fo
 - **Concept Exercise**: *Bird Watcher* (`bird-watcher`, existing story, from `julia/bird-watcher`): summarize daily bird counts without loops, and find the busiest day.
 - **Note**: Incrementing today's count returns a new array, since `subroutines` comes later.
 
-### `array-masks`
+### `array-masks` ✅
 
 - **Prerequisites**: `array-operations`
 - **Teaches**: Logical masks, `pack`, `merge`, `where`, `findloc`, and the `mask` argument of `sum`, `count` and others.
-- **Concept Exercise**: *Elyse's Analytic Enchantments* (`elyses-analytic-enchantments`, existing story, from `r/elyses-analytic-enchantments`): search and filter a stack of cards.
+- **Concept Exercise**: *Elyse's Analytic Enchantments* (`elyses-analytic-enchantments`, existing story, from `r/elyses-analytic-enchantments`): search, filter, add up and change a stack of cards.
 
 ### `multi-dimensional-arrays`
 
