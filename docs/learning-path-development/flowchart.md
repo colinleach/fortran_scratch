@@ -65,6 +65,7 @@ strings --subroutines--> subroutines["lasagna-master"]
 style subroutines fill:#0f0
 
 subroutines --optional-arguments--> optional-arguments["lillys-lasagna-leftovers"]
+style optional-arguments fill:#0f0
 
 subroutines --allocatable-arrays--> allocatable-arrays["magician-in-training"]
 array-operations --allocatable-arrays--> allocatable-arrays["magician-in-training"]

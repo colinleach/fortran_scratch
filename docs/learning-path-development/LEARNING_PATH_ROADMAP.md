@@ -142,12 +142,12 @@ A ✅ marks a concept whose docs and exercise both exist, or whose docs exist fo
 - **Concept Exercise**: *Lasagna Master* (`lasagna-master`, existing story, from `go/lasagna-master`): compute quantities, add an ingredient and scale a recipe.
 - **Note**: Task 1 is a function, to contrast with three subroutines; Go's default of 2 minutes is left to `optional-arguments`. Task 4 fills an `intent(out)` array that the caller declares, rather than returning a new one.
 
-### `optional-arguments`
+### `optional-arguments` ✅
 
 - **Prerequisites**: `subroutines`
 - **Teaches**: `optional` arguments, `present`, default values, and keyword arguments in calls.
 - **Concept Exercise**: *Lilly's Lasagna Leftovers* (`lillys-lasagna-leftovers`, existing story, from `common-lisp/lillys-lasagna-leftovers`): cooking times with optional settings.
-- **Note**: The Common Lisp tasks that use rest arguments do not fit Fortran.
+- **Note**: The Common Lisp tasks that use rest arguments, or tell `nil` from an absent argument, do not fit Fortran: task 1 gets an optional time per layer instead, and the keyword-or-number task is dropped. Task 4, `share_leftovers`, is new, for an optional `intent(out)` argument.
 
 ### `allocatable-arrays`
 
