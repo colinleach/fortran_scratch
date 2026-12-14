@@ -1,0 +1,311 @@
+#!/usr/bin/env python3
+"""Check the concept syllabus's prerequisites, after a change to them.
+
+Run from the repository root:
+
+    bin/check-prerequisites             # errors and warnings, then the tree's shape
+    bin/check-prerequisites --strict    # exit 1 on warnings too
+    bin/check-prerequisites --quiet     # leave out the shape summary
+
+Errors (exit 1):
+
+- the roadmap and config.json disagree about a concept's exercise or prerequisites;
+- a prerequisite is unknown, docs-only (in config.json), or makes a cycle;
+- the roadmap lists a concept before one of its prerequisites;
+- a `concept-` link points to a concept that does not exist;
+- a concept's introduction.md, or an exercise's instructions.md or hints.md,
+  links to a concept that is not up its prerequisite chain.
+
+Warnings (heuristic):
+
+- an exemplar uses a feature, found by a pattern, of a concept that is not up
+  its exercise's prerequisite chain.
+  Known, documented exceptions are listed in ALLOWED below.
+
+Info: direct prerequisites that a longer path already implies, which a taller,
+narrower tree could drop; and the depth and width of the tree.
+
+The ancestors of a concept come from the roadmap's **Prerequisites** lines,
+which, for concepts with an exercise, must match config.json.
+"""
+
+import json
+import re
+import sys
+from collections import defaultdict
+from pathlib import Path
+
+ROADMAP = Path("docs/learning-path-development/LEARNING_PATH_ROADMAP.md")
+CONFIG = Path("config.json")
+CONCEPTS_DIR = Path("concepts")
+EXERCISES_DIR = Path("exercises/concept")
+
+ENTRY = re.compile(r"^### `([^`]+)`")
+PREREQS = re.compile(r"^- \*\*Prerequisites\*\*: (.*)$")
+EXERCISE = re.compile(r"^- \*\*Concept Exercise\*\*: (.*)$")
+EXERCISE_SLUG = re.compile(r"^\*[^*]+\* \(`([^`]+)`")
+CONCEPT_LINK = re.compile(r"^\[(concept-[^\]]+)\]:\s*https://exercism\.org/tracks/fortran/concepts/([a-z0-9-]+)\s*$",
+                          re.MULTILINE)
+
+# Patterns that show an exemplar uses a concept's features.
+# They run on lowercased code with comments and string literals removed.
+# Docs-only concepts are left out: no exercise can have them as prerequisites.
+# `errors` has no reliable pattern: its exercise is built from named constants.
+FEATURES = {
+    "booleans": r"\blogical\b|\.(true|false|and|or|not|eqv|neqv)\.",
+    "numbers": r"\breal\b|\bdouble\s+precision\b|\*\*|\b(mod|modulo|int|nint|floor|ceiling|dble|abs|min|max|sqrt)\s*\("
+               r"|\b\d+\.\d*(d|e)?|\b\d+(d|e)[+-]?\d",
+    "conditionals": r"\bif\s*\(|==|/=|<=|>=|\.(eq|ne|lt|le|gt|ge)\.",
+    "loops": r"^\s*(\w+\s*:\s*)?do\b|\bexit\b|\bcycle\b",
+    "strings": r"\bcharacter\b|//|\b(len|len_trim|trim|index|adjustl|adjustr|repeat)\s*\(",
+    "characters": r"\b(achar|iachar|char|ichar|scan|verify)\s*\(",
+    "select-case": r"\bselect\s+case\b",
+    "string-formatting": r"\b(write|read)\s*\(|\bprint\b",
+    "arrays": r"\bdimension\s*\(|\(\s*:\s*\)|\[|\(/(?![=)])|\bsize\s*\(",
+    "array-operations": r"\b(sum|product|maxval|minval|maxloc|minloc|any|all|count)\s*\(",
+    "array-masks": r"\b(pack|unpack|merge|findloc)\s*\(|^\s*where\b|\bmask\s*=",
+    "multi-dimensional-arrays": r"\(\s*:\s*,\s*:|\b(reshape|transpose|spread|shape)\s*\(",  # plus DIM below
+    "linear-algebra": r"\b(matmul|dot_product|norm2)\s*\(",
+    "elemental-procedures": r"\b(elemental|pure)\b",
+    "subroutines": r"\bsubroutine\b|\bcall\b|\bintent\s*\(\s*(in\s*)?out\s*\)",
+    "optional-arguments": r"\boptional\b|\bpresent\s*\(",
+    "allocatable-arrays": r"\b(allocated|move_alloc)\s*\(",  # plus ALLOCATABLE_ARRAY and ALLOCATE below
+    "errors": r"\berror\s+stop\b|\b(stat|errmsg)\s*=",
+    "derived-types": r"^\s*type\s*(,|::|[a-z])|\btype\s*\(|%",
+    "type-bound-procedures": r"\bprocedure\s*(,[^:]*)?::|\bclass\s*\(",
+    "type-extension": r"\bextends\s*\(|\babstract\b|\bdeferred\b|\bselect\s+type\b",
+    "operator-overloading": r"\binterface\s+(operator|assignment)\b|\bgeneric\b",
+    "pointers": r"\b(pointer|target|nullify)\b|\b(associated|null)\s*\(",  # plus POINTER_ASSIGN below
+    "recursion": r"\brecursive\b",
+    "bitwise-operations": r"\b(iand|ior|ieor|not|shiftl|shiftr|shifta|ishft|ishftc|ibset|ibclr|ibits|btest|popcnt|poppar)\s*\(|\bboz\b",
+    "complex-numbers": r"\bcomplex\b|\b(cmplx|aimag|conjg)\s*\(",
+    "kinds": r"\bselected_(real|int|char)_kind\b|\biso_fortran_env\b|(?<![a-z0-9])(int8|int16|int32|int64|real32|real64|real128)\b"
+             r"|\b(huge|tiny|epsilon|precision|range|kind)\s*\(|\bkind\s*=",
+    "randomness": r"\brandom_(number|seed)\b",
+}
+# `allocatable` on anything but a deferred-length string, which belongs to strings.
+ALLOCATABLE_ARRAY = re.compile(r"\ballocatable\b")
+DEFERRED_STRING = re.compile(r"\bcharacter\s*\(\s*(len\s*=\s*)?:\s*\)")
+# `dim=`, except `dim=1` for maxloc, minloc and findloc, which array-operations
+# and array-masks teach for one-dimensional arrays.
+DIM = re.compile(r"\bdim\s*=")
+DIM_1 = re.compile(r"\b(maxloc|minloc|findloc)\s*\(.*\bdim\s*=\s*1\b")
+# `allocate` and `deallocate` belong to pointers in a file that declares pointers.
+ALLOCATE = re.compile(r"\b(allocate|deallocate)\s*\(")
+POINTER_DECL = re.compile(r"\bpointer\b")
+# `=>` outside `use ..., only: a => b` and type-bound `procedure :: a => b`.
+POINTER_ASSIGN = re.compile(r"=>")
+NOT_POINTER_ASSIGN = re.compile(r"^\s*use\b|\bprocedure\b|\b(generic|operator|assignment)\b")
+
+# (exercise, concept): why an exemplar may use a concept outside its chain.
+ALLOWED = {
+    ("captains-log", "subroutines"): "the introduction explains `call` for random_number",
+    ("tracking-turntable", "kinds"): "the introduction teaches only kind(1d0)",
+}
+
+
+def parse_roadmap():
+    entries = {}
+    order = []
+    current = None
+    for line in ROADMAP.read_text().splitlines():
+        m = ENTRY.match(line)
+        if m:
+            current = {"prereqs": [], "exercise": None}
+            entries[m.group(1)] = current
+            order.append(m.group(1))
+            continue
+        if line.startswith("## "):
+            current = None
+        if current is None:
+            continue
+        m = PREREQS.match(line)
+        if m:
+            current["prereqs"] = re.findall(r"`([^`]+)`", m.group(1))
+        m = EXERCISE.match(line)
+        if m:
+            slug = EXERCISE_SLUG.match(m.group(1))
+            current["exercise"] = slug.group(1) if slug else None
+    return entries, order
+
+
+def strip_code(text):
+    """Lowercase Fortran code, with BOZ literals marked and comments and strings removed."""
+    out = []
+    for line in text.lower().splitlines():
+        line = re.sub(r"\b[boz](['\"])[0-9a-f]+\1", " boz ", line)
+        result, quote = [], None
+        for ch in line:
+            if quote:
+                if ch == quote:
+                    quote = None
+                continue
+            if ch in "'\"":
+                quote = ch
+                result.append('""')
+                continue
+            if ch == "!":
+                break
+            result.append(ch)
+        out.append("".join(result))
+    return out
+
+
+def concepts_used(path):
+    used = defaultdict(list)
+    code = strip_code(path.read_text())
+    has_pointers = any(POINTER_DECL.search(line) for line in code)
+    for number, line in enumerate(code, 1):
+        for concept, pattern in FEATURES.items():
+            if re.search(pattern, line):
+                used[concept].append(number)
+        if ALLOCATABLE_ARRAY.search(line) and not DEFERRED_STRING.search(line):
+            used["allocatable-arrays"].append(number)
+        if DIM.search(line) and not DIM_1.search(line):
+            used["multi-dimensional-arrays"].append(number)
+        if ALLOCATE.search(line):
+            used["pointers" if has_pointers else "allocatable-arrays"].append(number)
+        if POINTER_ASSIGN.search(line) and not NOT_POINTER_ASSIGN.search(line):
+            used["pointers"].append(number)
+    return used
+
+
+def main():
+    strict = "--strict" in sys.argv
+    quiet = "--quiet" in sys.argv
+    errors, warnings, info = [], [], []
+
+    roadmap, order = parse_roadmap()
+    config = json.loads(CONFIG.read_text())
+    config_concepts = {c["slug"] for c in config["concepts"]}
+    exercises = {}  # concept -> config entry
+    for ex in config["exercises"]["concept"]:
+        for c in ex["concepts"]:
+            exercises[c] = ex
+    docs_only = {c for c, e in roadmap.items() if e["exercise"] is None}
+
+    # The two sources agree.
+    for c in sorted(config_concepts - roadmap.keys()):
+        errors.append(f"concept `{c}` is in config.json but not in the roadmap")
+    for c in sorted(roadmap.keys() - config_concepts):
+        errors.append(f"concept `{c}` is in the roadmap but not in config.json")
+    for c, entry in roadmap.items():
+        for p in entry["prereqs"]:
+            if p not in roadmap:
+                errors.append(f"`{c}`: unknown prerequisite `{p}` in the roadmap")
+        ex = exercises.get(c)
+        if entry["exercise"] is None:
+            if ex:
+                errors.append(f"`{c}` is docs only in the roadmap, but `{ex['slug']}` teaches it in config.json")
+            continue
+        if not ex:
+            errors.append(f"`{c}` has exercise `{entry['exercise']}` in the roadmap, but none in config.json")
+            continue
+        if ex["slug"] != entry["exercise"]:
+            errors.append(f"`{c}` is taught by `{entry['exercise']}` in the roadmap, by `{ex['slug']}` in config.json")
+        if set(entry["prereqs"]) != set(ex["prerequisites"]):
+            errors.append(f"`{c}` ({ex['slug']}): prerequisites differ: roadmap {sorted(entry['prereqs'])}, "
+                          f"config.json {sorted(ex['prerequisites'])}")
+        for p in ex["prerequisites"]:
+            if p in docs_only:
+                errors.append(f"`{ex['slug']}` lists the docs-only concept `{p}` as a prerequisite, "
+                              f"so it can never unlock")
+
+    prereqs = {c: [p for p in e["prereqs"] if p in roadmap] for c, e in roadmap.items()}
+
+    # Ancestors, with cycle detection.
+    ancestors = {}
+
+    def find(c, path=()):
+        if c in ancestors:
+            return ancestors[c]
+        if c in path:
+            errors.append("the prerequisite graph has a cycle: " + " -> ".join(path + (c,)))
+            return set()
+        result = set()
+        for p in prereqs[c]:
+            result |= {p} | find(p, path + (c,))
+        ancestors[c] = result
+        return result
+
+    for c in order:
+        find(c)
+
+    position = {c: i for i, c in enumerate(order)}
+    for c in order:
+        for p in prereqs[c]:
+            if position[p] > position[c]:
+                errors.append(f"the roadmap lists `{c}` before its prerequisite `{p}`")
+
+    # Links.
+    def check_links(path, allowed, rule):
+        if not path.exists():
+            return
+        for label, target in CONCEPT_LINK.findall(path.read_text()):
+            if target not in roadmap:
+                errors.append(f"{path}: [{label}] links to unknown concept `{target}`")
+            elif allowed is not None and target not in allowed:
+                errors.append(f"{path}: [{label}] links to `{target}`, which is not {rule}")
+
+    for c in order:
+        chain = ancestors.get(c, set())
+        check_links(CONCEPTS_DIR / c / "introduction.md", chain, f"up the prerequisite chain of `{c}`")
+        check_links(CONCEPTS_DIR / c / "about.md", None, "")
+        ex = exercises.get(c)
+        if ex:
+            docs = EXERCISES_DIR / ex["slug"] / ".docs"
+            for name in ("instructions.md", "hints.md"):
+                check_links(docs / name, chain | {c}, f"`{c}` or up its prerequisite chain")
+
+    # Features the exemplars use.
+    for c in order:
+        ex = exercises.get(c)
+        if not ex:
+            continue
+        exemplar = EXERCISES_DIR / ex["slug"] / ".meta" / "exemplar.f90"
+        if not exemplar.exists():
+            errors.append(f"{exemplar} is missing")
+            continue
+        chain = ancestors.get(c, set()) | {c, "basics"}
+        for concept, lines in sorted(concepts_used(exemplar).items()):
+            if concept in chain or (ex["slug"], concept) in ALLOWED:
+                continue
+            shown = ", ".join(map(str, lines[:5])) + (", ..." if len(lines) > 5 else "")
+            warnings.append(f"{exemplar}: uses `{concept}`, which is not up the chain of `{c}` (lines {shown})")
+
+    # Shape.
+    for c in order:
+        for p in prereqs[c]:
+            if any(p in ancestors.get(q, set()) for q in prereqs[c] if q != p):
+                info.append(f"`{c}`: prerequisite `{p}` is implied by a longer path")
+
+    for message in errors:
+        print(f"error: {message}")
+    for message in warnings:
+        print(f"warning: {message}")
+    for message in info:
+        print(f"info: {message}")
+
+    if not quiet and not any("cycle" in e for e in errors):
+        depth = {}
+
+        def find_depth(c):
+            if c not in depth:
+                depth[c] = 1 + max((find_depth(p) for p in prereqs[c]), default=0)
+            return depth[c]
+
+        with_exercise = [c for c in order if c not in docs_only]
+        levels = defaultdict(list)
+        for c in with_exercise:
+            levels[find_depth(c)].append(c)
+        print(f"\nTree of the {len(with_exercise)} concepts with an exercise: "
+              f"depth {max(levels)}, widest level {max(len(v) for v in levels.values())}")
+        for d in sorted(levels):
+            print(f"  {d:2}: {', '.join(levels[d])}")
+
+    print(f"\n{len(errors)} errors, {len(warnings)} warnings")
+    sys.exit(1 if errors or (strict and warnings) else 0)
+
+
+if __name__ == "__main__":
+    main()

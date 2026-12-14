@@ -49,6 +49,10 @@ bin/configlet sync
 bin/configlet uuid
 bin/reorder-exercises           # sort config.json practice exercises by difficulty, then name
 
+# After changing prerequisites: check config.json against the roadmap, the concept- link rules,
+# and (heuristically) that each exemplar uses only concepts up its chain; also prints the tree's depth and width
+bin/check-prerequisites [--strict] [--quiet]
+
 # Regenerate the Mermaid concept tree from the syllabus roadmap, once there is one (the `flowchart` skill)
 python3 .claude/skills/flowchart/generate_flowchart.py [--check] [--verbose]
 ```
