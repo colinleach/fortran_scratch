@@ -233,12 +233,12 @@ A ✅ marks a concept whose docs and exercise both exist, or whose docs exist fo
 - **Concept Exercise**: *Tracking Turntable* (`tracking-turntable`, existing story, from `julia/tracking-turntable`): rotate and move a point in the plane.
 - **Note**: The test harness cannot compare complex values, so the tests compare real and imaginary parts, with expected values to full precision. Functions after task 1 take and return a complex number, where Julia's take and return a pair. A task 1 test with large parts fails if `cmplx` is called without a kind.
 
-### `kinds`
+### `kinds` ✅
 
 - **Prerequisites**: `string-formatting`
 - **Teaches**: Kind parameters, `iso_fortran_env` kinds such as `int64` and `real64`, literals with a kind suffix, `selected_int_kind` and `selected_real_kind`, `huge`, `tiny` and `epsilon`, and overflow.
 - **Concept Exercise**: *Hyperinflation Hits Hyperia* (`hyperinflation-hits-hyperia`, existing story, from `csharp/hyperinflation-hits-hyperia`): show very large amounts, and detect when they are too big.
-- **Note**: Integer overflow is not detected in Fortran, so solutions must check against `huge` before multiplying. C#'s `decimal` has no counterpart, so task 3 needs adapting.
+- **Note**: Integer overflow is not detected in Fortran, so solutions must check against `huge` before multiplying. C#'s `decimal` has no counterpart, so the student sets a named constant `salary_kind` with `selected_real_kind` in a new task 3, and task 4 formats the salary in that kind, returning `"*** Much Too Big ***"` past its `huge` (decided, 2026-12-14). Real results are written with `f0.2`.
 
 ### `randomness`
 

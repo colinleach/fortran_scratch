@@ -104,6 +104,7 @@ numbers --complex-numbers--> complex-numbers["tracking-turntable"]
 style complex-numbers fill:#0f0
 
 string-formatting --kinds--> kinds["hyperinflation-hits-hyperia"]
+style kinds fill:#0f0
 
 arrays --randomness--> randomness["captains-log"]
 string-formatting --randomness--> randomness["captains-log"]
