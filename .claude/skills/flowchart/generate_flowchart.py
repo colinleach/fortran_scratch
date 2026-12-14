@@ -140,7 +140,7 @@ def render(entries, nodes, kept):
         "",
         "Green boxes have the concept and its exercise written; white boxes are still planned.",
         "",
-        "The diagram is generated from `LEARNING_PATH_ROADMAP.md`, which is the source of truth, by the `flowchart` skill.",
+        "The diagram is generated from `LEARNING_PATH_ROADMAP.md`, which is the source of truth, by the `flowchart` Claude Code skill.",
         "Don't edit it by hand.",
         "",
     ]

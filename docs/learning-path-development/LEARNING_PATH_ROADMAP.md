@@ -4,8 +4,7 @@ This document is the plan for the Fortran track's concepts and concept exercises
 It lists every planned concept in syllabus order, with what it teaches and which exercise teaches it.
 It is a working document for maintainers, and is not shown on the Exercism website.
 
-The `syllabus-design` skill writes and updates it.
-The `add-concept` and `add-concept-exercise` skills read it.
+It was planned and built with Claude Code skills: `syllabus-design` writes and updates it, and `add-concept` and `add-concept-exercise` read it.
 
 ## Design principles
 
@@ -109,7 +108,7 @@ A ✅ marks a concept whose docs and exercise both exist, or whose docs exist fo
 - **Prerequisites**: `loops`
 - **Teaches**: Array constructors, 1-based indexing, declaring explicit-shape and assumed-shape arrays, `size`, sections such as `a(2:4)`, looping over an array, and functions that return an array.
 - **Concept Exercise**: *Elyse's Enchantments* (`elyses-enchantments`, existing story, from `julia/elyses-enchantments`): manage a fixed-size stack of cards, returning a changed copy where the Scheme version changes the stack in place.
-- **Note**: Follow the adaptation already made in `../scheme_scratch/` for fixed-length vectors; inserting and removing cards is left to `allocatable-arrays`.
+- **Note**: Follow the Scheme track's adaptation, `scheme/elyses-enchantments`, for fixed-length vectors; inserting and removing cards is left to `allocatable-arrays`.
 
 ### `array-operations` ✅
 
@@ -254,4 +253,4 @@ A ✅ marks a concept whose docs and exercise both exist, or whose docs exist fo
 - **Prerequisites**: `string-formatting`, `loops`
 - **Teaches**: `open` and `close` with `newunit`, `read` and `write` on files, `iostat` and end of file, and `inquire`.
 - **Concept Exercise**: None: docs only
-- **Note**: `loops` was added as a prerequisite (2026-12-14), since reading a file to its end needs a loop. The introduction uses `is_iostat_end` rather than `iostat_end`, so that it needs no `use` of `iso_fortran_env`.
+- **Note**: Docs only, since Exercism's test runners run each solution in a short-lived Docker container that deliberately gives student code no access to the file system or network. `loops` was added as a prerequisite (2026-12-14), since reading a file to its end needs a loop. The introduction uses `is_iostat_end` rather than `iostat_end`, so that it needs no `use` of `iso_fortran_env`.

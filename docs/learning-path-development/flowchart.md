@@ -6,7 +6,7 @@ Arrows implied by a longer path are left out: if C needs A and B, and B already 
 
 Green boxes have the concept and its exercise written; white boxes are still planned.
 
-The diagram is generated from `LEARNING_PATH_ROADMAP.md`, which is the source of truth, by the `flowchart` skill.
+The diagram is generated from `LEARNING_PATH_ROADMAP.md`, which is the source of truth, by the `flowchart` Claude Code skill.
 Don't edit it by hand.
 
 Docs-only concepts have no exercise, so they don't appear, and arrows from them are left out: `procedure-arguments`, `file-io`.
