@@ -32,9 +32,8 @@ The `add-concept` and `add-concept-exercise` skills read it.
     The base type is `abstract`, with a `deferred` binding: the stub gives its `abstract interface` and the overrides that the deferred binding requires, and the concept's introduction explains how to read them, since `abstract interface` belongs to `procedure-arguments`, which is not a prerequisite.
   - `operator-overloading` (decided, 2026-12-14): the stub declares the complete type, every `interface operator(...)` and `interface assignment(=)` block, and each procedure's signature with its intents.
     The student writes the bodies; the concept's docs teach writing the interface blocks.
-- **`procedure-arguments` with `cheese-club` (undecided)**: the weakest match between a concept and its exercise.
-  Look again for a better story before writing it.
-  The concept's docs are written; the exercise is deferred until more of the syllabus is in place, so later concept cycles skip this entry.
+- **`procedure-arguments` (decided, 2026-12-14)**: docs only, without Cheese Club, whose tasks Fortran solves more naturally with array masks than with procedure arguments.
+  An exercise could be added later, with a new numerical story; nothing else in the syllabus depends on it.
 
 Sorting, sets, dictionaries, dates and regular expressions are left out, since Fortran has little or no built-in support for them.
 
@@ -170,12 +169,12 @@ A ✅ marks a concept whose docs and exercise both exist, or whose docs exist fo
 - **Concept Exercise**: *Factory Sensors* (`factory-sensors`, existing story, from `julia/factory-sensors`): check sensors and report problems.
 - **Note**: Fortran has no exceptions, and tests cannot check for `error stop`, so that is in `about.md` only, as are `stat`, `errmsg` and `iostat`, whose statements come from concepts that are not prerequisites. Julia's exceptions become named status codes; a broken sensor reports a temperature below -273; task 3 is a `status_message` function instead of a custom exception type.
 
-### `procedure-arguments`
+### `procedure-arguments` ✅
 
 - **Prerequisites**: `subroutines`, `multi-dimensional-arrays`, `array-masks`
 - **Teaches**: Passing procedures as arguments, `interface` blocks, abstract interfaces and the `procedure` declaration.
-- **Concept Exercise**: *Cheese Club* (`cheese-club`, existing story, from `julia/cheese-club`): classify customers by applying functions to their ratings.
-- **Note**: See **Open questions**: this exercise is a weak fit. The concept's docs are written (2026-12-13), but its exercise is deferred until more of the syllabus is in place, so the entry has no ✅ yet. No other concept lists it as a prerequisite.
+- **Concept Exercise**: None: docs only
+- **Note**: Docs only (decided, 2026-12-14). `julia/cheese-club` was considered, but each of its tasks is a one-line whole-array expression in Fortran (`all`, `merge`, `pack`), so a port would teach `array-masks` again, and forcing procedure arguments on it would be artificial. No other track's exercise fits better: `go/expenses` needs closures. A future exercise would suit a new numerical story, such as integrating or finding a root of any function, as in `about.md`. No other concept lists it as a prerequisite.
 
 ### `derived-types` ✅
 

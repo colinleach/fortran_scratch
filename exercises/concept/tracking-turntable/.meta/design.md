@@ -16,7 +16,7 @@ Teach the `complex-numbers` concept: the `complex` type with a kind, `cmplx`, th
 ## Out of scope
 
 - `conjg`, `atan2`, part designators (`%re`, `%im`), comparisons, and formatted output of complex numbers, which are in the introduction or `about.md` but not needed by any task.
-- The `result` clause, from the `recursion` concept, which is not a prerequisite: the functions use a type prefix, `complex(kind(1d0)) function`.
+- The `result` clause, first taught in the `strings` concept, which is not a prerequisite: the functions use a type prefix, `complex(kind(1d0)) function`.
 
 ## Concepts
 

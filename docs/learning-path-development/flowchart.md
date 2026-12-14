@@ -9,7 +9,7 @@ Green boxes have the concept and its exercise written; white boxes are still pla
 The diagram is generated from `LEARNING_PATH_ROADMAP.md`, which is the source of truth, by the `flowchart` skill.
 Don't edit it by hand.
 
-Docs-only concepts have no exercise, so they don't appear, and arrows from them are left out: `file-io`.
+Docs-only concepts have no exercise, so they don't appear, and arrows from them are left out: `procedure-arguments`, `file-io`.
 
 ```mermaid
 graph TD
@@ -73,10 +73,6 @@ style allocatable-arrays fill:#0f0
 
 subroutines --errors--> errors["factory-sensors"]
 style errors fill:#0f0
-
-subroutines --procedure-arguments--> procedure-arguments["cheese-club"]
-multi-dimensional-arrays --procedure-arguments--> procedure-arguments["cheese-club"]
-array-masks --procedure-arguments--> procedure-arguments["cheese-club"]
 
 subroutines --derived-types--> derived-types["bandwagoner"]
 style derived-types fill:#0f0
