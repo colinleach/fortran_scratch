@@ -240,11 +240,12 @@ A ✅ marks a concept whose docs and exercise both exist, or whose docs exist fo
 - **Concept Exercise**: *Hyperinflation Hits Hyperia* (`hyperinflation-hits-hyperia`, existing story, from `csharp/hyperinflation-hits-hyperia`): show very large amounts, and detect when they are too big.
 - **Note**: Integer overflow is not detected in Fortran, so solutions must check against `huge` before multiplying. C#'s `decimal` has no counterpart, so the student sets a named constant `salary_kind` with `selected_real_kind` in a new task 3, and task 4 formats the salary in that kind, returning `"*** Much Too Big ***"` past its `huge` (decided, 2026-12-14). Real results are written with `f0.2`.
 
-### `randomness`
+### `randomness` ✅
 
 - **Prerequisites**: `arrays`, `string-formatting`
 - **Teaches**: `random_number` on scalars and arrays, scaling to a range, random integers and choices, and `random_seed`.
 - **Concept Exercise**: *Captain's Log* (`captains-log`, existing story, from `julia/captains-log`): generate random planets, ships and stardates.
+- **Note**: Tests check properties of many samples, with limits far enough out that a correct solution never fails by chance; tests that each end of a range comes up catch off-by-one mistakes. A new task 5 practises `random_number` on an array. `random_seed` is taught but not tested, since sequences depend on the compiler.
 
 ### `file-io`
 

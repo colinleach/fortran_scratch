@@ -108,4 +108,5 @@ style kinds fill:#0f0
 
 arrays --randomness--> randomness["captains-log"]
 string-formatting --randomness--> randomness["captains-log"]
+style randomness fill:#0f0
 ```
