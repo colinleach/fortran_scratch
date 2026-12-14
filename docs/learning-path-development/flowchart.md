@@ -101,6 +101,7 @@ numbers --bitwise-operations--> bitwise-operations["secrets"]
 style bitwise-operations fill:#0f0
 
 numbers --complex-numbers--> complex-numbers["tracking-turntable"]
+style complex-numbers fill:#0f0
 
 string-formatting --kinds--> kinds["hyperinflation-hits-hyperia"]
 

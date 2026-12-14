@@ -226,12 +226,12 @@ A ✅ marks a concept whose docs and exercise both exist, or whose docs exist fo
 - **Concept Exercise**: *Secrets* (`secrets`, existing story, from `julia/secrets`): decode a message by manipulating bits.
 - **Note**: Julia's four tasks plus two new ones, for `btest` and `popcnt`. Values are written `int(b'1001')`, since Fortran 2008 allows a bare BOZ literal only in a few places. `shiftl`, `ibset` and `ibclr` are taught but not practised.
 
-### `complex-numbers`
+### `complex-numbers` ✅
 
 - **Prerequisites**: `numbers`
 - **Teaches**: The `complex` type, `cmplx` and its kind, `real` and `aimag`, `abs`, `conjg`, `atan2`, polar form, and arithmetic.
 - **Concept Exercise**: *Tracking Turntable* (`tracking-turntable`, existing story, from `julia/tracking-turntable`): rotate and move a point in the plane.
-- **Note**: The test harness cannot compare complex values, so the tests compare real and imaginary parts. Functions return a complex number, where Julia's return a pair.
+- **Note**: The test harness cannot compare complex values, so the tests compare real and imaginary parts, with expected values to full precision. Functions after task 1 take and return a complex number, where Julia's take and return a pair. A task 1 test with large parts fails if `cmplx` is called without a kind.
 
 ### `kinds`
 
