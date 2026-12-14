@@ -98,6 +98,7 @@ loops --recursion--> recursion["pipers-pie"]
 style recursion fill:#0f0
 
 numbers --bitwise-operations--> bitwise-operations["secrets"]
+style bitwise-operations fill:#0f0
 
 numbers --complex-numbers--> complex-numbers["tracking-turntable"]
 

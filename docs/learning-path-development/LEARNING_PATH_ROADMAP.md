@@ -219,11 +219,12 @@ A ✅ marks a concept whose docs and exercise both exist, or whose docs exist fo
 - **Concept Exercise**: *Piper's Pie* (`pipers-pie`, existing story, from `elm/pipers-pie`): factorials and a series for pi.
 - **Note**: Drop the demand for tail recursion, which Fortran does not guarantee to optimize (GFortran 13 keeps every call even at `-O2`). Default integers overflow above `12!` and `19!!`, so the tests stop there, and `pipers_pi` goes up to a limit of 9. The stub leaves out `recursive` and `result`, for the student to add. The tests cannot check that a solution recurses.
 
-### `bitwise-operations`
+### `bitwise-operations` ✅
 
 - **Prerequisites**: `numbers`
 - **Teaches**: `iand`, `ior`, `ieor`, `not`, `shiftl`, `shiftr`, `ibset`, `ibclr`, `btest` and `popcnt`.
 - **Concept Exercise**: *Secrets* (`secrets`, existing story, from `julia/secrets`): decode a message by manipulating bits.
+- **Note**: Julia's four tasks plus two new ones, for `btest` and `popcnt`. Values are written `int(b'1001')`, since Fortran 2008 allows a bare BOZ literal only in a few places. `shiftl`, `ibset` and `ibclr` are taught but not practised.
 
 ### `complex-numbers`
 
