@@ -34,6 +34,9 @@ The `add-concept` and `add-concept-exercise` skills read it.
     The student writes the bodies; the concept's docs teach writing the interface blocks.
 - **`procedure-arguments` (decided, 2026-12-14)**: docs only, without Cheese Club, whose tasks Fortran solves more naturally with array masks than with procedure arguments.
   An exercise could be added later, with a new numerical story; nothing else in the syllabus depends on it.
+- **Features from outside a concept's prerequisite chain (decided, 2026-12-14)**: when a concept or its exercise needs only a little of a concept that is not a prerequisite, its introduction explains that part in a sentence or two, rather than adding a prerequisite.
+  Examples: `call` for the subroutine `random_number` in `randomness`, `kind(1d0)` in `complex-numbers` (which comes before `kinds`), `use, intrinsic` in `kinds` (only Basics' `about.md` teaches `use`), and reading an `abstract interface` in `type-extension`.
+  An exercise that needs much more of a concept gets it as a prerequisite instead, as `file-io` got `loops`.
 
 Sorting, sets, dictionaries, dates and regular expressions are left out, since Fortran has little or no built-in support for them.
 
@@ -230,21 +233,21 @@ A ✅ marks a concept whose docs and exercise both exist, or whose docs exist fo
 - **Prerequisites**: `numbers`
 - **Teaches**: The `complex` type, `cmplx` and its kind, `real` and `aimag`, `abs`, `conjg`, `atan2`, polar form, and arithmetic.
 - **Concept Exercise**: *Tracking Turntable* (`tracking-turntable`, existing story, from `julia/tracking-turntable`): rotate and move a point in the plane.
-- **Note**: The test harness cannot compare complex values, so the tests compare real and imaginary parts, with expected values to full precision. Functions after task 1 take and return a complex number, where Julia's take and return a pair. A task 1 test with large parts fails if `cmplx` is called without a kind.
+- **Note**: The test harness cannot compare complex values, so the tests compare real and imaginary parts, with expected values to full precision. Functions after task 1 take and return a complex number, where Julia's take and return a pair. A task 1 test with large parts fails if `cmplx` is called without a kind. The concept comes before `kinds`, so its introduction teaches only `kind(1d0)`; `double complex` is a GNU extension, rejected with `-std=f2008`, and is not used. The functions use a type prefix, `complex(kind(1d0)) function`, since the `result` clause, first taught in `strings`, is not on the prerequisite chain.
 
 ### `kinds` ✅
 
 - **Prerequisites**: `string-formatting`
 - **Teaches**: Kind parameters, `iso_fortran_env` kinds such as `int64` and `real64`, literals with a kind suffix, `selected_int_kind` and `selected_real_kind`, `huge`, `tiny` and `epsilon`, and overflow.
 - **Concept Exercise**: *Hyperinflation Hits Hyperia* (`hyperinflation-hits-hyperia`, existing story, from `csharp/hyperinflation-hits-hyperia`): show very large amounts, and detect when they are too big.
-- **Note**: Integer overflow is not detected in Fortran, so solutions must check against `huge` before multiplying. C#'s `decimal` has no counterpart, so the student sets a named constant `salary_kind` with `selected_real_kind` in a new task 3, and task 4 formats the salary in that kind, returning `"*** Much Too Big ***"` past its `huge` (decided, 2026-12-14). Real results are written with `f0.2`.
+- **Note**: Integer overflow is not detected in Fortran, so solutions must check against `huge` before multiplying. C#'s `decimal` has no counterpart, so the student sets a named constant `salary_kind` with `selected_real_kind` in a new task 3, and task 4 formats the salary in that kind, returning `"*** Much Too Big ***"` past its `huge` (decided, 2026-12-14). Real results are written with `f0.2`. The introduction explains `use, intrinsic :: iso_fortran_env, only: ...` itself, since no introduction on the prerequisite chain teaches `use`.
 
 ### `randomness` ✅
 
 - **Prerequisites**: `arrays`, `string-formatting`
 - **Teaches**: `random_number` on scalars and arrays, scaling to a range, random integers and choices, and `random_seed`.
 - **Concept Exercise**: *Captain's Log* (`captains-log`, existing story, from `julia/captains-log`): generate random planets, ships and stardates.
-- **Note**: Tests check properties of many samples, with limits far enough out that a correct solution never fails by chance; tests that each end of a range comes up catch off-by-one mistakes. A new task 5 practises `random_number` on an array. `random_seed` is taught but not tested, since sequences depend on the compiler.
+- **Note**: Tests check properties of many samples, with limits far enough out that a correct solution never fails by chance; tests that each end of a range comes up catch off-by-one mistakes. A new task 5 practises `random_number` on an array. `random_seed` is taught but not tested, since sequences depend on the compiler. `subroutines` is not added as a prerequisite: the introduction explains `call` in one sentence, since the student only calls `random_number`.
 
 ### `file-io` ✅
 
