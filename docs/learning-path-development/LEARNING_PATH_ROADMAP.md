@@ -205,12 +205,12 @@ A ✅ marks a concept whose docs and exercise both exist, or whose docs exist fo
 - **Concept Exercise**: *Hyperia Forex* (`hyperia-forex`, existing story, from `csharp/hyperia-forex`): compare, add and scale currency amounts.
 - **Note**: The stub declares the type, every interface block and every procedure's arguments (see **Open questions**); the student writes the bodies. Amounts are integer cents in a `character(len=3)` currency (GFortran 13 loses a deferred-length component copied in a structure constructor). Errors for mismatched currencies are dropped: comparisons return `.false.`. Task 5 is a defined assignment to `double precision`; task 6, the new operator `.in.`, exchanges currencies at a fixed rate. Named generic interfaces are in the docs only.
 
-### `pointers`
+### `pointers` ✅
 
 - **Prerequisites**: `derived-types`, `string-formatting`
 - **Teaches**: `pointer` and `target`, `=>` versus `=`, `associated`, `null()`, and allocating a pointer.
 - **Concept Exercise**: *Election Day* (`election-day`, existing story, from `go/election-day`): count votes through pointers.
-- **Note**: Drop the task that uses a map.
+- **Note**: Go's map task is replaced by `swap_counters`, which swaps two `intent(inout)` pointers with `=>`. `deallocate`, `nullify`, pointers to arrays, pointer components and polymorphic pointers are in `about.md` only. The tests read results through helpers that check `associated`, so the stub's disassociated results fail cleanly.
 
 ### `recursion`
 

@@ -92,6 +92,7 @@ style operator-overloading fill:#0f0
 
 derived-types --pointers--> pointers["election-day"]
 string-formatting --pointers--> pointers["election-day"]
+style pointers fill:#0f0
 
 loops --recursion--> recursion["pipers-pie"]
 
