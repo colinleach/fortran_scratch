@@ -212,12 +212,12 @@ A ✅ marks a concept whose docs and exercise both exist, or whose docs exist fo
 - **Concept Exercise**: *Election Day* (`election-day`, existing story, from `go/election-day`): count votes through pointers.
 - **Note**: Go's map task is replaced by `swap_counters`, which swaps two `intent(inout)` pointers with `=>`. `deallocate`, `nullify`, pointers to arrays, pointer components and polymorphic pointers are in `about.md` only. The tests read results through helpers that check `associated`, so the stub's disassociated results fail cleanly.
 
-### `recursion`
+### `recursion` ✅
 
 - **Prerequisites**: `loops`
 - **Teaches**: The `recursive` keyword, the `result` clause, base cases, and recursion versus loops.
 - **Concept Exercise**: *Piper's Pie* (`pipers-pie`, existing story, from `elm/pipers-pie`): factorials and a series for pi.
-- **Note**: Drop the demand for tail recursion, which Fortran does not guarantee to optimize. Default integers overflow above `12!`, so keep the tests small. The tests cannot check that a solution recurses.
+- **Note**: Drop the demand for tail recursion, which Fortran does not guarantee to optimize (GFortran 13 keeps every call even at `-O2`). Default integers overflow above `12!` and `19!!`, so the tests stop there, and `pipers_pi` goes up to a limit of 9. The stub leaves out `recursive` and `result`, for the student to add. The tests cannot check that a solution recurses.
 
 ### `bitwise-operations`
 

@@ -95,6 +95,7 @@ string-formatting --pointers--> pointers["election-day"]
 style pointers fill:#0f0
 
 loops --recursion--> recursion["pipers-pie"]
+style recursion fill:#0f0
 
 numbers --bitwise-operations--> bitwise-operations["secrets"]
 
