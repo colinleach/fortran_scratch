@@ -247,8 +247,9 @@ A ✅ marks a concept whose docs and exercise both exist, or whose docs exist fo
 - **Concept Exercise**: *Captain's Log* (`captains-log`, existing story, from `julia/captains-log`): generate random planets, ships and stardates.
 - **Note**: Tests check properties of many samples, with limits far enough out that a correct solution never fails by chance; tests that each end of a range comes up catch off-by-one mistakes. A new task 5 practises `random_number` on an array. `random_seed` is taught but not tested, since sequences depend on the compiler.
 
-### `file-io`
+### `file-io` ✅
 
-- **Prerequisites**: `string-formatting`
+- **Prerequisites**: `string-formatting`, `loops`
 - **Teaches**: `open` and `close` with `newunit`, `read` and `write` on files, `iostat` and end of file, and `inquire`.
 - **Concept Exercise**: None: docs only
+- **Note**: `loops` was added as a prerequisite (2026-12-14), since reading a file to its end needs a loop. The introduction uses `is_iostat_end` rather than `iostat_end`, so that it needs no `use` of `iso_fortran_env`.
