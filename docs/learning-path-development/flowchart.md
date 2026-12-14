@@ -85,6 +85,7 @@ derived-types --type-bound-procedures--> type-bound-procedures["ellens-alien-gam
 style type-bound-procedures fill:#0f0
 
 type-bound-procedures --type-extension--> type-extension["wizards-and-warriors"]
+style type-extension fill:#0f0
 
 derived-types --operator-overloading--> operator-overloading["hyperia-forex"]
 

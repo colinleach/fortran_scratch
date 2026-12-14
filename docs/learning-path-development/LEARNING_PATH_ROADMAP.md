@@ -27,7 +27,10 @@ The `add-concept` and `add-concept-exercise` skills read it.
   But writing those declarations is much of what these concepts teach.
   - `type-bound-procedures` (decided, 2026-12-13): the stub declares the type with its `contains` section and every binding, and each procedure with its passed-object `class` argument and intents.
     The student adds the components, `private` ones included, and writes the bodies; the concept's docs teach writing bindings.
-  - `type-extension` and `operator-overloading` (undecided): decide how much each stub gives away before writing it.
+  - `type-extension` (decided, 2026-12-13): the stub declares the types with `extends`, the base type's bindings, and any binding with a new name, which the tests need to compile.
+    The student writes the overriding bindings and their procedures, which the tests do not need in order to compile: without an override, a test calls the inherited procedure and fails.
+    The base type is `abstract`, with a `deferred` binding: the stub gives its `abstract interface` and the overrides that the deferred binding requires, and the concept's introduction explains how to read them, since `abstract interface` belongs to `procedure-arguments`, which is not a prerequisite.
+  - `operator-overloading` (undecided): decide how much the stub gives away before writing it.
 - **`procedure-arguments` with `cheese-club` (undecided)**: the weakest match between a concept and its exercise.
   Look again for a better story before writing it.
   The concept's docs are written; the exercise is deferred until more of the syllabus is in place, so later concept cycles skip this entry.
@@ -187,12 +190,12 @@ A ✅ marks a concept whose docs and exercise both exist, or whose docs exist fo
 - **Concept Exercise**: *Ellen's Alien Game* (`ellens-alien-game`, existing story, from `cpp/ellens-alien-game`): model aliens that can be hit and teleported.
 - **Note**: The stub declares the bindings and the passed objects (see **Open questions**); the tests read the private coordinates through `get_coordinates`.
 
-### `type-extension`
+### `type-extension` ✅
 
 - **Prerequisites**: `type-bound-procedures`
 - **Teaches**: `extends`, overriding type-bound procedures, abstract types and `deferred` bindings, polymorphic `class` variables, and `select type`.
 - **Concept Exercise**: *Wizards and Warriors* (`wizards-and-warriors`, existing story, from `csharp/wizards-and-warriors`): model two kinds of character.
-- **Note**: See **Open questions** for how much the stub gives away.
+- **Note**: The stub declares the types, the deferred binding and its overrides (see **Open questions**); the student writes the wizard's override of `vulnerable`. Polymorphic variables and `select type` are in `about.md` only.
 
 ### `operator-overloading`
 
