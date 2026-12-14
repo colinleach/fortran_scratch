@@ -88,6 +88,7 @@ type-bound-procedures --type-extension--> type-extension["wizards-and-warriors"]
 style type-extension fill:#0f0
 
 derived-types --operator-overloading--> operator-overloading["hyperia-forex"]
+style operator-overloading fill:#0f0
 
 derived-types --pointers--> pointers["election-day"]
 string-formatting --pointers--> pointers["election-day"]

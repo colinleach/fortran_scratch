@@ -30,7 +30,8 @@ The `add-concept` and `add-concept-exercise` skills read it.
   - `type-extension` (decided, 2026-12-13): the stub declares the types with `extends`, the base type's bindings, and any binding with a new name, which the tests need to compile.
     The student writes the overriding bindings and their procedures, which the tests do not need in order to compile: without an override, a test calls the inherited procedure and fails.
     The base type is `abstract`, with a `deferred` binding: the stub gives its `abstract interface` and the overrides that the deferred binding requires, and the concept's introduction explains how to read them, since `abstract interface` belongs to `procedure-arguments`, which is not a prerequisite.
-  - `operator-overloading` (undecided): decide how much the stub gives away before writing it.
+  - `operator-overloading` (decided, 2026-12-14): the stub declares the complete type, every `interface operator(...)` and `interface assignment(=)` block, and each procedure's signature with its intents.
+    The student writes the bodies; the concept's docs teach writing the interface blocks.
 - **`procedure-arguments` with `cheese-club` (undecided)**: the weakest match between a concept and its exercise.
   Look again for a better story before writing it.
   The concept's docs are written; the exercise is deferred until more of the syllabus is in place, so later concept cycles skip this entry.
@@ -197,12 +198,12 @@ A ✅ marks a concept whose docs and exercise both exist, or whose docs exist fo
 - **Concept Exercise**: *Wizards and Warriors* (`wizards-and-warriors`, existing story, from `csharp/wizards-and-warriors`): model two kinds of character.
 - **Note**: The stub declares the types, the deferred binding and its overrides (see **Open questions**); the student writes the wizard's override of `vulnerable`. Polymorphic variables and `select type` are in `about.md` only.
 
-### `operator-overloading`
+### `operator-overloading` ✅
 
 - **Prerequisites**: `derived-types`
 - **Teaches**: `interface operator` for existing and new operators, `interface assignment`, and generic interfaces.
 - **Concept Exercise**: *Hyperia Forex* (`hyperia-forex`, existing story, from `csharp/hyperia-forex`): compare, add and scale currency amounts.
-- **Note**: Drop the errors for mismatched currencies, which an operator cannot report. See **Open questions** for how much the stub gives away.
+- **Note**: The stub declares the type, every interface block and every procedure's arguments (see **Open questions**); the student writes the bodies. Amounts are integer cents in a `character(len=3)` currency (GFortran 13 loses a deferred-length component copied in a structure constructor). Errors for mismatched currencies are dropped: comparisons return `.false.`. Task 5 is a defined assignment to `double precision`; task 6, the new operator `.in.`, exchanges currencies at a fixed rate. Named generic interfaces are in the docs only.
 
 ### `pointers`
 
