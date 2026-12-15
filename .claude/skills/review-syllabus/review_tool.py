@@ -23,8 +23,10 @@ run and verify read only OUT/snapshot, so they work from any directory.
 
 import argparse
 import json
+import os
 import re
 import shutil
+import signal
 import subprocess
 import sys
 import tempfile
@@ -118,7 +120,7 @@ def prepare(out, size):
     batches = split(order, size)
     for i, batch in enumerate(batches, 1):
         lines += [f"## batch-{i}", ""]
-        first = set.intersection(*(ancestors[c] for c in batch if c in exercises) or [set()])
+        first = set.intersection(*([ancestors[c] for c in batch if c in exercises] or [set()]))
         before = [a for a in order if a in first and a not in batch]
         lines.append("Known to the learner in every concept of this batch: " + (", ".join(before) or "nothing") + ".")
         lines.append("")
@@ -149,13 +151,17 @@ def build_and_run(out, slug, solution):
         for name in ("Makefile", "TesterMain.f90", f"{snake}_test.f90"):
             shutil.copy(source / name, tmp)
         shutil.copy(solution or source / f"{snake}.f90", Path(tmp) / f"{snake}.f90")
+        # A new session, so that a timeout also kills the program that make started.
+        process = subprocess.Popen(["make", "-C", tmp], stdout=subprocess.PIPE,
+                                   stderr=subprocess.STDOUT, text=True, errors="replace",
+                                   start_new_session=True)
         try:
-            done = subprocess.run(["make", "-C", tmp], stdout=subprocess.PIPE,
-                                  stderr=subprocess.STDOUT, text=True, errors="replace",
-                                  timeout=TIMEOUT)
+            text, _ = process.communicate(timeout=TIMEOUT)
         except subprocess.TimeoutExpired:
+            os.killpg(process.pid, signal.SIGKILL)
+            process.communicate()
             return None, f"timed out after {TIMEOUT} seconds\n"
-        return done.returncode, done.stdout
+        return process.returncode, text
 
 
 def verify(out):
