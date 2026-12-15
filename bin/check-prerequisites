@@ -99,7 +99,6 @@ NOT_POINTER_ASSIGN = re.compile(r"^\s*use\b|\bprocedure\b|\b(generic|operator|as
 
 # (exercise, concept): why an exemplar may use a concept outside its chain.
 ALLOWED = {
-    ("captains-log", "subroutines"): "the introduction explains `call` for random_number",
     ("tracking-turntable", "kinds"): "the introduction teaches only kind(1d0)",
 }
 

@@ -41,26 +41,26 @@ style characters fill:#0f0
 loops --select-case--> select-case["blackjack"]
 style select-case fill:#0f0
 
-array-operations --string-formatting--> string-formatting["party-robot"]
-style string-formatting fill:#0f0
-
 loops --arrays--> arrays["elyses-enchantments"]
 style arrays fill:#0f0
 
 subroutines --array-operations--> array-operations["bird-watcher"]
 style array-operations fill:#0f0
 
-array-operations --array-masks--> array-masks["elyses-analytic-enchantments"]
+allocatable-arrays --array-masks--> array-masks["elyses-analytic-enchantments"]
 style array-masks fill:#0f0
 
-array-operations --multi-dimensional-arrays--> multi-dimensional-arrays["exercism-matrix"]
+allocatable-arrays --multi-dimensional-arrays--> multi-dimensional-arrays["exercism-matrix"]
 style multi-dimensional-arrays fill:#0f0
 
 multi-dimensional-arrays --linear-algebra--> linear-algebra["robot-revolution"]
 style linear-algebra fill:#0f0
 
-array-operations --elemental-procedures--> elemental-procedures["coordinate-transformation"]
+allocatable-arrays --elemental-procedures--> elemental-procedures["coordinate-transformation"]
 style elemental-procedures fill:#0f0
+
+allocatable-arrays --string-formatting--> string-formatting["party-robot"]
+style string-formatting fill:#0f0
 
 select-case --subroutines--> subroutines["lasagna-master"]
 arrays --subroutines--> subroutines["lasagna-master"]
@@ -69,10 +69,10 @@ style subroutines fill:#0f0
 subroutines -- optional-arguments--> optional-arguments["lillys-lasagna-leftovers"]
 style optional-arguments fill:#0f0
 
-subroutines --allocatable-arrays--> allocatable-arrays["magician-in-training"]
+array-operations --allocatable-arrays--> allocatable-arrays["magician-in-training"]
 style allocatable-arrays fill:#0f0
 
-array-operations --derived-types--> derived-types["bandwagoner"]
+string-formatting --derived-types--> derived-types["bandwagoner"]
 style derived-types fill:#0f0
 
 derived-types --type-bound-procedures--> type-bound-procedures["ellens-alien-game"]
@@ -85,7 +85,6 @@ derived-types -- operator-overloading--> operator-overloading["hyperia-forex"]
 style operator-overloading fill:#0f0
 
 derived-types --pointers--> pointers["election-day"]
-string-formatting --pointers--> pointers["election-day"]
 style pointers fill:#0f0
 
 string-formatting --errors--> errors["factory-sensors"]
