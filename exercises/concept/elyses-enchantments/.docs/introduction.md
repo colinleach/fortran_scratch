@@ -94,7 +94,7 @@ end do
 A dummy argument declared with `(:)` accepts an array of any size.
 A function can also return an array.
 The size of the result is part of its declaration, and can come from the arguments, such as `size(values)`, or an `integer` argument `n`.
-A `result` clause after the arguments gives the result a name of its own, so that it can be declared like any other variable:
+As for strings, from the [Strings concept][concept-strings], the function needs a `result` clause:
 
 ```fortran
 function reversed(values) result(new_values)
@@ -114,3 +114,4 @@ An argument with `intent(in)` cannot be changed.
 To return a changed array, assign the argument to the result, which copies it, then change the result.
 
 [concept-loops]: https://exercism.org/tracks/fortran/concepts/loops
+[concept-strings]: https://exercism.org/tracks/fortran/concepts/strings

@@ -90,15 +90,16 @@ function status_message(status) result(message)
   integer, intent(in) :: status
   character(len=:), allocatable :: message
 
-  if (status == success) then
+  select case (status)
+  case (success)
     message = "success"
-  else if (status == invalid_amount) then
+  case (invalid_amount)
     message = "the amount must be positive"
-  else if (status == insufficient_funds) then
+  case (insufficient_funds)
     message = "not enough money in the account"
-  else
+  case default
     message = "unknown status"
-  end if
+  end select
 end function status_message
 ```
 

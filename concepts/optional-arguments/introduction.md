@@ -54,7 +54,7 @@ end function total_price
 ```
 
 Set the default with an assignment, as here.
-Do not give the local variable an initial value in its declaration, as in `integer :: how_many = 1`: a local variable with an initial value keeps its value from one call to the next, so a later call would use the last quantity given.
+Do not give the local variable an initial value in its declaration, as in `integer :: how_many = 1`: it would keep its value from one call to the next, as the [Loops concept][concept-loops] explains, so a later call would use the last quantity given.
 
 ## Optional results
 
@@ -98,3 +98,5 @@ area(width=3, 5)    ! compile error
 ```
 
 Keywords make a call clearer, and they are the only way to give a later optional argument while leaving out an earlier one.
+
+[concept-loops]: https://exercism.org/tracks/fortran/concepts/loops

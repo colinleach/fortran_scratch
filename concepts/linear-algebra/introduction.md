@@ -53,8 +53,6 @@ matmul(a, b)
 !    47  54  21
 ```
 
-The `&` at the end of a line continues the statement on the next line.
-
 `matmul` also multiplies a matrix by a vector, which it treats as a column:
 
 ```fortran

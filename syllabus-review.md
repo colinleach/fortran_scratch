@@ -54,7 +54,11 @@ All the examples in its table now use a different task, and so do three more tha
 `add_score` in the Allocatable Arrays introduction, a Nit, was replaced too.
 The Pointers introduction now also shows `=>` on an `intent(inout)` pointer, and warns against returning a pointer to a local variable, which were two of its Suggestions.
 
-Everything else, including themes 3, 4 and 6 and the readiness section, is still open.
+The text left over from an older order (theme 4) is fixed too, with a few more cases found on the way: the Optional Arguments and Linear Algebra introductions no longer explain what Loops and Basics now teach.
+In `elyses-analytic-enchantments`, the result of `odd_cards` is now allocatable, which replaces the earlier decision in its `design.md`.
+Prerequisites that are there only for the order are unchanged.
+
+Everything else, including themes 3 and 6 and the readiness section, is still open.
 
 ## Summary
 
