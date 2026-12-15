@@ -92,41 +92,59 @@ someone%age = 36
 
 ### Pointers and procedures
 
-A function can return a pointer, by giving its result the `pointer` attribute.
-The caller then uses `=>`, so that its own pointer refers to the same target as the result:
-
-```fortran
-function new_score(points) result(score)
-  integer, intent(in) :: points
-  integer, pointer :: score
-
-  allocate(score)
-  score = points
-end function new_score
-```
-
-```fortran
-integer, pointer :: s => null()
-
-s => new_score(10)
-s   ! => 10
-```
-
-A dummy argument can also be a pointer.
+A dummy argument can be a pointer.
 Then its `intent` applies to the pointer itself, not to its target:
 
 - `integer, pointer, intent(in) :: p`: the procedure cannot change what `p` refers to, but it can still change the value of the target;
 - `integer, pointer, intent(inout) :: p`: the procedure can also make `p` refer to something else with `=>`, and the caller's pointer then refers to the same thing.
 
 ```fortran
-subroutine add_point(score)
+subroutine reset(score)
   integer, pointer, intent(in) :: score
 
-  score = score + 1   ! changes the caller's target
-end subroutine add_point
+  score = 0           ! changes the caller's target
+end subroutine reset
+
+subroutine disconnect(score)
+  integer, pointer, intent(inout) :: score
+
+  score => null()     ! changes the caller's pointer, and leaves its target alone
+end subroutine disconnect
 ```
 
 The argument passed must be a pointer, or, for an `intent(in)` pointer, a variable with the `target` attribute.
+
+A function can also return a pointer, by giving its result the `pointer` attribute.
+This one returns a pointer to whichever target has the higher value:
+
+```fortran
+function higher(a, b) result(best)
+  integer, pointer, intent(in) :: a
+  integer, pointer, intent(in) :: b
+  integer, pointer :: best
+
+  if (a >= b) then
+    best => a
+  else
+    best => b
+  end if
+end function higher
+```
+
+The caller uses `=>`, so that its own pointer refers to the same target as the result:
+
+```fortran
+integer, target :: x, y
+integer, pointer :: p => null()
+
+x = 10
+y = 25
+p => higher(x, y)   ! p refers to y
+p                   ! => 25
+```
+
+The target must still exist after the function returns.
+A target made by `allocate` does, but a local variable of the function does not, so never return a pointer to one.
 
 [concept-loops]: https://exercism.org/tracks/fortran/concepts/loops
 [concept-derived-types]: https://exercism.org/tracks/fortran/concepts/derived-types

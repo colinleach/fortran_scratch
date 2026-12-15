@@ -64,19 +64,22 @@ A subroutine can have an optional `intent(out)` argument, for a result that the 
 Set it only if it is present:
 
 ```fortran
-subroutine split_time(total_minutes, hours, minutes)
-  integer, intent(in) :: total_minutes
-  integer, intent(out) :: hours
-  integer, intent(out), optional :: minutes
+subroutine measure(width, height, surface, perimeter)
+  integer, intent(in) :: width
+  integer, intent(in) :: height
+  integer, intent(out) :: surface
+  integer, intent(out), optional :: perimeter
 
-  hours = total_minutes / 60
-  if (present(minutes)) minutes = mod(total_minutes, 60)
-end subroutine split_time
+  surface = width * height
+  if (present(perimeter)) perimeter = 2 * (width + height)
+end subroutine measure
+```
 
-integer :: h, m
+```fortran
+integer :: s, p
 
-call split_time(135, h)      ! h => 2
-call split_time(135, h, m)   ! h => 2, m => 15
+call measure(3, 5, s)      ! s => 15
+call measure(3, 5, s, p)   ! s => 15, p => 16
 ```
 
 ### Keyword arguments

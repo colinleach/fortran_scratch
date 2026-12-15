@@ -162,8 +162,9 @@ spread([1, 2], dim=2, ncopies=3)
 `spread` is useful for combining a row or column of values with every row or column of a matrix:
 
 ```fortran
-m * spread(sum(m, dim=1), dim=1, ncopies=size(m, 1))
-! multiplies each element by the sum of its column
+m + spread([10, 20], dim=2, ncopies=size(m, 2))
+! => 11  12  13
+!    24  25  26: adds 10 to the first row, and 20 to the second
 ```
 
 ## Matrices as arguments and results

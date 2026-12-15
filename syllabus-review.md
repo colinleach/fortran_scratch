@@ -49,7 +49,12 @@ All are applied, so the line numbers below describe the files before these chang
   - The longest amounts in `hyperinflation-hits-hyperia` are tested last, as a short buffer stops the run, and its instructions now give the number of digits.
   - `magician-in-training` has a sentence in the instructions instead of a test.
 
-Everything else, including themes 3 to 6 and the readiness section, is still open.
+Afterwards, the maintainer also chose to replace the examples that give away solutions (theme 5).
+All the examples in its table now use a different task, and so do three more that the reviewers had not listed there: `split_time` in the Optional Arguments introduction, `add_card` in `allocatable-arrays/about.md`, and `merge(a + 1, a, odd)` in `array-masks/about.md`.
+`add_score` in the Allocatable Arrays introduction, a Nit, was replaced too.
+The Pointers introduction now also shows `=>` on an `intent(inout)` pointer, and warns against returning a pointer to a local variable, which were two of its Suggestions.
+
+Everything else, including themes 3, 4 and 6 and the readiness section, is still open.
 
 ## Summary
 
