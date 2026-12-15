@@ -75,6 +75,8 @@ The tests cannot check that the new syntax is used; the maintainer accepted this
 `/` was dropped from `hyperia-forex` to make room.
 
 Still open: "Before launch" in the readiness section.
+The maintainer decided to launch without `practices` and `prerequisites` for the practice exercises, and to add them over the following weeks.
+So only the icons and the `status` fields remain before launch.
 
 ## Summary
 
