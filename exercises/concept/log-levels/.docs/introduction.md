@@ -52,6 +52,23 @@ end function greet
 ! greet("Ada")  ! => "Hello, Ada!"
 ```
 
+### Length and blanks
+
+| Function      | Result                                             |
+| ------------- | -------------------------------------------------- |
+| `len(s)`      | the length of `s`, including any blanks at the end  |
+| `trim(s)`     | `s` without the blanks at the end                   |
+| `adjustl(s)`  | `s` with its blanks at the start moved to the end   |
+
+```fortran
+len(word)                   ! => 8
+trim(word)                  ! => "Fortran"
+adjustl("   padded")        ! => "padded   "
+trim(adjustl("   padded"))  ! => "padded"
+```
+
+`adjustl` keeps the length of the string, so `trim(adjustl(s))` removes the blanks at both ends.
+
 ### Joining strings
 
 The `//` operator joins two strings.
@@ -61,24 +78,6 @@ The length of the result is the sum of their lengths, so blanks at the end of th
 word // "!"         ! => "Fortran !", with word as above
 trim(word) // "!"   ! => "Fortran!"
 ```
-
-### Length and blanks
-
-| Function      | Result                                             |
-| ------------- | -------------------------------------------------- |
-| `len(s)`      | the length of `s`, including any blanks at the end  |
-| `len_trim(s)` | the length of `s` without the blanks at the end     |
-| `trim(s)`     | `s` without the blanks at the end                   |
-| `adjustl(s)`  | `s` with its blanks at the start moved to the end   |
-
-```fortran
-len(word)                   ! => 8
-len_trim(word)              ! => 7
-adjustl("   padded")        ! => "padded   "
-trim(adjustl("   padded"))  ! => "padded"
-```
-
-`adjustl` keeps the length of the string, so `trim(adjustl(s))` removes the blanks at both ends.
 
 ### Substrings
 

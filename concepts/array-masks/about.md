@@ -8,14 +8,14 @@ Masks let Fortran select, search, change and summarize parts of an array, still 
 A comparison on a whole array, from the [Array Operations concept][concept-array-operations], gives a mask:
 
 ```fortran
-integer :: a(6)
+integer :: a(6), b(6)
 logical :: odd(6)
 
 a = [3, 8, 5, 2, 9, 4]
 odd = mod(a, 2) /= 0      ! => [.true., .false., .true., .false., .true., .false.]
 ```
 
-`mod`, like most built-in functions, works on every element of an array.
+`mod`, like many built-in functions, works on every element of an array.
 
 The logical operators from the [Booleans concept][concept-booleans] combine masks element by element:
 

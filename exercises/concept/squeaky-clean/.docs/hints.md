@@ -12,7 +12,7 @@
 
 ## 2. Remove white space
 
-- `achar` can make a tab, which cannot be typed into a string literal.
+- `achar` can make a tab, which would be invisible in a string literal, and which many editors replace with blanks.
 - Assigning `""` gives the result length 0.
 
 ## 3. Convert camelCase to kebab-case

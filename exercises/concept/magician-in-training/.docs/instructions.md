@@ -40,6 +40,7 @@ It takes the `stack` and a `position`, an `integer`, and removes the card at tha
 The cards above it move down one position.
 
 If there is no card at that position, the stack stays as it was.
+In this task and the next, the stack is always allocated, though it may be empty.
 
 ```fortran
 stack = [3, 2, 6, 4, 8]

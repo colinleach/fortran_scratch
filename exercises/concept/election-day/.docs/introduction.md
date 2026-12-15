@@ -68,7 +68,7 @@ With a second argument, `associated` checks whether the pointer refers to that p
 ### Allocating a target
 
 A pointer does not need an existing variable to refer to.
-The `allocate` statement creates a new, nameless target for it:
+The `allocate` statement, from the [Allocatable Arrays concept][concept-allocatable-arrays], creates a new, nameless target for it:
 
 ```fortran
 integer, pointer :: p => null()
@@ -146,5 +146,6 @@ p                   ! => 25
 The target must still exist after the function returns.
 A target made by `allocate` does, but a local variable of the function does not, so never return a pointer to one.
 
+[concept-allocatable-arrays]: https://exercism.org/tracks/fortran/concepts/allocatable-arrays
 [concept-loops]: https://exercism.org/tracks/fortran/concepts/loops
 [concept-derived-types]: https://exercism.org/tracks/fortran/concepts/derived-types

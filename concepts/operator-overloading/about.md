@@ -8,7 +8,7 @@ C, Java and Go do not.
 
 ## Why
 
-The [Derived Types concept][concept-derived-types] showed that `==` and `+` do not work on a derived type: `a == b` is a compile error.
+The [Derived Types concept][concept-derived-types] showed that `==` does not work on a derived type: `a == b` is a compile error, and so is `a + b`.
 Fortran does not guess what "equal" or "sum" should mean for your type, but lets you say.
 
 With a type for vectors, and a function to add two of them, these lines do the same thing:

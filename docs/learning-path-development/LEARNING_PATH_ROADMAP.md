@@ -100,7 +100,7 @@ A ✅ marks a concept whose docs and exercise both exist, or whose docs exist fo
 ### `arrays` ✅
 
 - **Prerequisites**: `loops`
-- **Teaches**: Array constructors, 1-based indexing, declaring explicit-shape and assumed-shape arrays, `size`, sections such as `a(2:4)`, looping over an array, and functions that return an array.
+- **Teaches**: Array constructors, 1-based indexing, declaring explicit-shape and assumed-shape arrays, `size`, sections such as `a(2:4)`, looping over an array, functions that return an array, and arrays of strings.
 - **Concept Exercise**: *Elyse's Enchantments* (`elyses-enchantments`, existing story, from `julia/elyses-enchantments`): manage a fixed-size stack of cards, returning a changed copy where the Scheme version changes the stack in place.
 - **Note**: Follow the Scheme track's adaptation, `scheme/elyses-enchantments`, for fixed-length vectors; inserting and removing cards is left to `allocatable-arrays`.
 

@@ -87,6 +87,7 @@ total = 0
 do i = 1, size(a)
   total = total + a(i)
 end do
+! total => 150
 ```
 
 ### Arrays as arguments and results
@@ -112,6 +113,25 @@ end function reversed
 
 An argument with `intent(in)` cannot be changed.
 To return a changed array, assign the argument to the result, which copies it, then change the result.
+
+### Arrays of strings
+
+An array can hold strings, all with the same length.
+As an argument, `character(len=*)` takes the length from the caller's array:
+
+```fortran
+character(len=*), intent(in) :: names(:)
+```
+
+`names(2)` is then the second string, and `names(2) == "Ada"` compares it with `"Ada"`, ignoring the blanks at its end.
+Assigning a string to an element pads it with blanks, or cuts it short, to the element's length, as for any `character` variable.
+
+In an array constructor, all the strings must have the same length, unless the constructor starts with their type.
+Then shorter strings are padded with blanks:
+
+```fortran
+[character(len=6) :: "Ada", "Grace", "Alan"]   ! => ["Ada   ", "Grace ", "Alan  "]
+```
 
 [concept-loops]: https://exercism.org/tracks/fortran/concepts/loops
 [concept-strings]: https://exercism.org/tracks/fortran/concepts/strings

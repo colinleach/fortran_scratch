@@ -26,7 +26,7 @@ contains
 end module geometry
 ```
 
-Each component is declared like a variable, with any type: a number, a `logical`, a string, an array of fixed size, or another derived type.
+Each component is declared like a variable, with any type: a number, a `logical`, a string, an array, fixed-size or `allocatable`, or another derived type.
 A component has no `intent`, since it is not an argument.
 
 Any program or module that uses `geometry` can use the type `point`.
@@ -68,7 +68,7 @@ A component can have a default value, given in its declaration:
 
 ```fortran
 type :: circle
-  type(point) :: centre = point(0, 0)
+  type(point) :: center = point(0, 0)
   integer :: radius = 1
 end type circle
 ```
@@ -79,7 +79,7 @@ A constructor may leave out any component with a default value:
 type(circle) :: c
 
 c = circle(radius=5)
-c%centre%x   ! => 0
+c%center%x   ! => 0
 ```
 
 A component without a default value must be given, or the constructor is a compile error, such as `No initializer for component 'radius' given in the structure constructor`.
@@ -93,14 +93,14 @@ This differs from a local variable initialized in its declaration, such as `inte
 
 ## Nested types
 
-A component can be of another derived type, as `centre` is in `circle`.
+A component can be of another derived type, as `center` is in `circle`.
 Each `%` goes one level deeper:
 
 ```fortran
 c = circle(point(1, 2), 5)
 
-c%centre%y   ! => 2
-c%centre     ! => point(1, 2), a value of type point
+c%center%y   ! => 2
+c%center     ! => point(1, 2), a value of type point
 ```
 
 ## Strings as components
@@ -138,8 +138,8 @@ subroutine move(c, dx, dy)
   type(circle), intent(inout) :: c
   integer, intent(in) :: dx, dy
 
-  c%centre%x = c%centre%x + dx
-  c%centre%y = c%centre%y + dy
+  c%center%x = c%center%x + dx
+  c%center%y = c%center%y + dy
 end subroutine move
 ```
 
@@ -176,7 +176,7 @@ It is unlike Python, Java and JavaScript, where assigning an object to a second 
 a == b   ! compile error: Operands of comparison operator '==' at (1) are TYPE(point)/TYPE(point)
 ```
 
-Go's `==`, Python's dataclasses and Julia's structs compare every field, but C, like Fortran, has no `==` for structs.
+Go's `==`, Python's dataclasses and Julia's immutable structs compare every field, but C, like Fortran, has no `==` for structs.
 Fortran leaves it to you to decide what "equal" means for a type.
 Two people with the same name might be the same person, while two points are equal only if every coordinate is.
 So write a function that compares the components that matter:

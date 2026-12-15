@@ -59,7 +59,10 @@ Watch out for this, as `/` is applied from left to right: `1 / 2 * 10.0d0` is `0
 
 ### Conversions
 
-These functions convert a floating-point number to an `integer`:
+Fortran has many built-in functions, which are always available, without importing anything.
+Its documentation calls them *intrinsic* functions, and this syllabus uses both words.
+
+These convert a floating-point number to an `integer`:
 
 ```fortran
 int(2.7d0)      ! => 2, dropping the fractional part
@@ -69,6 +72,8 @@ ceiling(2.2d0)  ! => 3, rounding up
 ```
 
 `int` and `floor` differ for negative numbers: `int(-2.7d0)` is `-2`, but `floor(-2.7d0)` is `-3`.
+
+Assigning a floating-point number to an `integer` variable drops the fractional part too, but the compiler gives a warning, so use one of these functions to show what you mean.
 
 In the other direction, `dble(n)` converts a number to `double precision`, and `real(n)` to `real`:
 

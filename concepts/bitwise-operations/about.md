@@ -6,7 +6,7 @@ Every `integer` is stored as a row of *bits*, binary digits that are each `0` or
 They are used for compact sets of yes-or-no flags, for hardware registers and file formats, for checksums, hashes and random number generators, and for some fast arithmetic tricks.
 
 C, Java, Python and many other languages have bitwise operators, such as `&`, `|`, `^`, `~`, `<<` and `>>`.
-Fortran has none: it has a family of intrinsic functions instead, most of them standard since Fortran 90, with more added in Fortran 2008.
+Fortran has none: it has a family of intrinsic functions instead, about half of them standard since Fortran 90, and the rest added in Fortran 2008.
 
 ## Bits, positions and sizes
 
@@ -44,7 +44,7 @@ The letter can be upper or lower case, and the quotes single or double.
 In Fortran 2008, a BOZ literal has no type of its own, so it may appear only:
 
 - in `int`, `real`, `dble` or `cmplx`, which convert it, as in `int(b'1010')`;
-- as an argument of a few bit functions, such as `iand`, `ior`, `ieor`, `merge_bits`, `dshiftl` and `dshiftr`;
+- as an argument of a few bit functions, such as `iand`, `ior`, `ieor`, `merge_bits`, `dshiftl` and `dshiftr`, but not as both of the values to combine: `iand(n, b'1')` works, and `iand(b'1', b'1')` is an error;
 - in a `data` statement, an older way to give variables starting values, which this syllabus does not cover.
 
 Elsewhere, such as in `x = b'1010'`, GFortran reports an error with `-std=f2008`.
@@ -162,6 +162,8 @@ poppar(int(b'1011'))   ! => 1
 leadz(1)               ! => 31
 trailz(8)              ! => 3
 ```
+
+With no `1` bits at all, every bit counts: `leadz(0)` and `trailz(0)` are both `32`.
 
 ## Further reading
 

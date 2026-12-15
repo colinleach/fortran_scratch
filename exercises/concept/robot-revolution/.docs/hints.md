@@ -27,7 +27,7 @@
 ## 4. Find the robot's body coordinates
 
 - `position` must be added to every column of `orientation`.
-- `spread` can repeat `position` as each column of a matrix.
+- `spread` with `dim=2` can repeat `position` as each column of a matrix.
 
 [concept-conditionals]: https://exercism.org/tracks/fortran/concepts/conditionals
 [concept-multi-dimensional-arrays]: https://exercism.org/tracks/fortran/concepts/multi-dimensional-arrays

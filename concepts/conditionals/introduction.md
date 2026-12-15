@@ -32,7 +32,7 @@ n + 1 > 2 * n
 n > 0 .and. n < 10
 ```
 
-Comparisons cannot be chained: `1 <= n <= 5` is a compile error.
+Comparisons cannot be chained: `1 <= n <= 5` is a compile error, which in an `if` is only `Syntax error in IF-expression`.
 Write `1 <= n .and. n <= 5` instead.
 
 ## The `if` construct

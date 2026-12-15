@@ -84,7 +84,7 @@ adjustr(line)               ! => "      padded"
 To remove the blanks at both ends, as `strip` does in Python and `trim` does in Java and JavaScript, write `trim(adjustl(s))`.
 
 These functions deal only with blanks, the space character.
-A tab or a newline is not a blank, and `trim` leaves it alone.
+A tab or a newline is not a blank, and `trim` leaves it alone, unlike `strip` and `trim` in those languages, which remove tabs and newlines too.
 
 ## Joining strings
 

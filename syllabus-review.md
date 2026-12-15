@@ -58,7 +58,18 @@ The text left over from an older order (theme 4) is fixed too, with a few more c
 In `elyses-analytic-enchantments`, the result of `odd_cards` is now allocatable, which replaces the earlier decision in its `design.md`.
 Prerequisites that are there only for the order are unchanged.
 
-Everything else, including themes 3 and 6 and the readiness section, is still open.
+The Numbers introduction now defines "intrinsic" (theme 6), and the wording elsewhere is unchanged.
+
+Both high-priority items for `string-formatting` are done: its introduction shows how to split a long format string, and the failure messages of `party-robot` task 3 now show the part around the first difference, so both sides fit.
+The descriptions of teams in `bandwagoner` use the same helper.
+
+The remaining Suggestions and Nits were then applied, along with the items under "Track files and consistency" and "Concepts with no exercise".
+These were left out on purpose:
+
+- the items that this report itself calls acceptable: the rounded stardate that passes in `captains-log`, and the amount already in the Type Extension concept;
+- moving `string-formatting` or `complex-numbers` in the tree.
+
+Still open: theme 3 (stubs that leave too little to do), and "Before launch" in the readiness section.
 
 ## Summary
 

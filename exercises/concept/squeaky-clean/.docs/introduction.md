@@ -27,7 +27,22 @@ end function count_vowels
 ! count_vowels("education")  ! => 5
 ```
 
-To build a new string one character at a time, start with an empty deferred-length string, `""`, and join each new part to it with `//`.
+To build a new string one character at a time, start with an empty deferred-length string, `""`, and join each new part to it with `//`:
+
+```fortran
+function doubled(s) result(text)
+  character(len=*), intent(in) :: s
+  character(len=:), allocatable :: text
+  integer :: i
+
+  text = ""
+  do i = 1, len(s)
+    text = text // s(i:i) // s(i:i)
+  end do
+end function doubled
+
+! doubled("abc")  ! => "aabbcc"
+```
 
 ### Character codes
 

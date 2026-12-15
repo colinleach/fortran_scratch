@@ -24,6 +24,9 @@ deallocate(scores)
 allocated(scores)   ! => .false.
 ```
 
+After `allocate`, the elements have no defined values until you set them.
+The size can be `0`, which gives an array that is allocated, but has no elements.
+
 Allocating an array that is already allocated, or deallocating one that is not, stops the program with an error.
 So check with `allocated` first, when the array might be in either state.
 

@@ -78,4 +78,4 @@ program squeaky_clean_test_main
 
   call test_report()
 
-end program
+end program squeaky_clean_test_main

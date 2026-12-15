@@ -2,10 +2,9 @@ module ellens_alien_game
   implicit none
 
   type :: alien
-    private
-    integer :: x_coordinate
-    integer :: y_coordinate
-    integer :: health = 3
+    integer, private :: x_coordinate
+    integer, private :: y_coordinate
+    integer, private :: health = 3
   contains
     procedure :: get_health
     procedure :: get_coordinates
@@ -17,6 +16,7 @@ module ellens_alien_game
 
 contains
 
+  ! Task 1
   function new_alien(x, y) result(created)
     integer, intent(in) :: x
     integer, intent(in) :: y
@@ -39,18 +39,21 @@ contains
     coordinates = [self%x_coordinate, self%y_coordinate]
   end function get_coordinates
 
+  ! Task 2
   subroutine hit(self)
     class(alien), intent(inout) :: self
 
     self%health = max(self%health - 1, 0)
   end subroutine hit
 
+  ! Task 3
   logical function is_alive(self)
     class(alien), intent(in) :: self
 
     is_alive = self%health > 0
   end function is_alive
 
+  ! Task 4
   subroutine teleport(self, x_new, y_new)
     class(alien), intent(inout) :: self
     integer, intent(in) :: x_new
@@ -60,6 +63,7 @@ contains
     self%y_coordinate = y_new
   end subroutine teleport
 
+  ! Task 5
   logical function collision_detection(self, other)
     class(alien), intent(in) :: self
     class(alien), intent(in) :: other

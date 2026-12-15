@@ -195,6 +195,8 @@ A `use` statement brings in names from a module, as the tests do with your solut
 use, intrinsic :: iso_fortran_env, only: iostat_end
 ```
 
+The [File I/O concept][concept-file-io] uses `iostat=` to find the end of a file.
+
 ## Errors that Fortran does not report
 
 Some mistakes give a wrong result, or crash the program, without any status at all:
@@ -218,6 +220,7 @@ Where such a mistake is possible, check the values before using them, and report
 [concept-arrays]: https://exercism.org/tracks/fortran/concepts/arrays
 [concept-basics]: https://exercism.org/tracks/fortran/concepts/basics
 [concept-elemental-procedures]: https://exercism.org/tracks/fortran/concepts/elemental-procedures
+[concept-file-io]: https://exercism.org/tracks/fortran/concepts/file-io
 [concept-optional-arguments]: https://exercism.org/tracks/fortran/concepts/optional-arguments
 [concept-string-formatting]: https://exercism.org/tracks/fortran/concepts/string-formatting
 [concept-strings]: https://exercism.org/tracks/fortran/concepts/strings

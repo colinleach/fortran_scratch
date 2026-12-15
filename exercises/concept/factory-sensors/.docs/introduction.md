@@ -83,6 +83,25 @@ function status_message(status) result(message)
 end function status_message
 ```
 
+A subroutine can pass back a message through a `character(len=:), allocatable, intent(out)` argument.
+Such an argument has no value when the subroutine starts, so give it one, such as `""`, before reading it or adding to it.
+
+### Errors from `read`
+
+A `read` from a string, from the [String Formatting concept][concept-string-formatting], stops the program if the text is not a number.
+With `iostat=`, it reports a status instead, which is `0` if all went well:
+
+```fortran
+character(len=10) :: text
+integer :: n, status
+
+text = "17 cm"
+read(text, *, iostat=status) n   ! status => 0, n => 17
+
+text = "tall"
+read(text, *, iostat=status) n   ! status is not 0, and n has no useful value
+```
+
 ### Stopping the program
 
 `error stop` ends the whole program at once, and reports an error:
@@ -98,4 +117,5 @@ On this track, `error stop` ends the test run, so no later tests run; the tests 
 
 [concept-basics]: https://exercism.org/tracks/fortran/concepts/basics
 [concept-select-case]: https://exercism.org/tracks/fortran/concepts/select-case
+[concept-string-formatting]: https://exercism.org/tracks/fortran/concepts/string-formatting
 [concept-strings]: https://exercism.org/tracks/fortran/concepts/strings

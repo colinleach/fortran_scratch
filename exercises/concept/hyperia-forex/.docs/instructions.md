@@ -92,7 +92,7 @@ currency_amount(1000, "USD") / 3d0
 ## 5. Convert a currency amount to a number
 
 Reports need amounts as plain numbers, in whole dollars rather than cents.
-Complete the subroutine `amount_to_double`, behind `=`, so that assigning an amount to a `double precision` variable gives its value in dollars.
+Complete the `amount_to_double` subroutine, behind `=`, so that assigning an amount to a `double precision` variable gives its value in dollars.
 Its first argument, `converted`, is the `double precision` variable on the left of `=`, and its second, `amount`, is the `currency_amount` on the right.
 
 ```fortran
@@ -107,12 +107,14 @@ dollars = currency_amount(5550, "HD")
 The Central Bank has fixed the exchange rate: one US Dollar buys 2000 Hyperian Dollars.
 The file declares it as the constant `hd_per_usd`.
 
-Complete the function `exchange`, behind the new operator `.in.`.
+Complete the `exchange` function, behind the new operator `.in.`.
 It takes a `currency_amount`, `amount`, and a string, `currency`, the name of a currency, and returns a new `currency_amount`: the amount exchanged into that currency.
 
 - An amount in US Dollars exchanged into Hyperian Dollars is multiplied by the rate.
 - An amount in Hyperian Dollars exchanged into US Dollars is divided by the rate, and rounded to the nearest cent, with halves rounded away from zero.
 - An amount exchanged into its own currency does not change.
+
+The amounts are small enough for every result to fit in a default `integer`.
 
 ```fortran
 currency_amount(500, "USD") .in. "HD"
