@@ -13,8 +13,8 @@ The file `hyperia_forex.f90` already declares the type, `currency_amount`, with 
 Since `currency` has a fixed length of 3, `"HD"` is stored as `"HD "`, padded with a blank.
 `==` ignores blanks at the end of strings, so `currency == "HD"` still works.
 
-The file also declares every `interface` block, and every procedure with its arguments.
-Your job is to write the body of each procedure.
+For tasks 1 to 6, the file also declares every `interface` block, and every procedure with its arguments, and your job is to write the body of each procedure.
+In task 7, you will write an operator from scratch.
 
 ## 1. Test currency amounts for equality
 
@@ -69,14 +69,14 @@ currency_amount(10000, "HD") - currency_amount(5500, "HD")
 ! => currency_amount(4500, "HD")
 ```
 
-## 4. Multiply and divide currency amounts
+## 4. Multiply currency amounts
 
-Inflation means that prices are often multiplied or divided by a factor, a `double precision` number.
-Complete the functions behind `*` and `/`.
-Each takes a `currency_amount` argument, `amount`, and a `double precision` argument, `factor` or `divisor`, in the order of the operands, and returns a new `currency_amount`:
+Inflation means that prices are often multiplied by a factor, a `double precision` number.
+Complete the two functions behind `*`.
+Each takes a `currency_amount` argument, `amount`, and a `double precision` argument, `factor`, in the order of the operands, and returns a new `currency_amount`, the amount multiplied by the factor:
 
-- `multiply_amount`, for `amount * factor`, and `multiply_amount_left`, for `factor * amount`, multiply the amount by the factor;
-- `divide_amount`, for `amount / divisor`, divides the amount by the divisor.
+- `multiply_amount`, for `amount * factor`;
+- `multiply_amount_left`, for `factor * amount`.
 
 The result has the same currency as the amount, and its cents are rounded to the nearest integer, with halves rounded away from zero.
 
@@ -85,8 +85,6 @@ currency_amount(1000, "HD") * 2d0
 ! => currency_amount(2000, "HD")
 0.5d0 * currency_amount(1001, "HD")
 ! => currency_amount(501, "HD")
-currency_amount(1000, "USD") / 3d0
-! => currency_amount(333, "USD")
 ```
 
 ## 5. Convert a currency amount to a number
@@ -124,3 +122,26 @@ currency_amount(3100, "HD") .in. "USD"
 currency_amount(1234, "USD") .in. "USD"
 ! => currency_amount(1234, "USD")
 ```
+
+## 7. Check if a price is affordable
+
+A customer can afford a price if it is at most their budget.
+
+There is no operator for "at most" yet, so write one yourself, `<=`, which the file does not declare.
+Add its `interface` block next to the others, and write the function behind it, with any name you like.
+`a <= b` is `.true.` if the first amount is less than the second, or equal to it.
+As in task 2, it is `.false.` for amounts in different currencies.
+
+Then complete the `can_afford` function, using your operator.
+It takes two `currency_amount` arguments, `budget` and `price`, and returns `.true.` if the price is at most the budget, and `.false.` otherwise.
+
+```fortran
+can_afford(currency_amount(10000, "HD"), currency_amount(5500, "HD"))
+! => .true.
+can_afford(currency_amount(5500, "HD"), currency_amount(5501, "HD"))
+! => .false.
+can_afford(currency_amount(10000, "USD"), currency_amount(5500, "HD"))
+! => .false.
+```
+
+The tests call only `can_afford`, so they cannot check that it uses your operator.

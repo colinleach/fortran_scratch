@@ -12,6 +12,7 @@ module ellens_alien_game
     procedure :: is_alive
     procedure :: teleport
     procedure :: collision_detection
+    procedure :: move_by
   end type alien
 
 contains
@@ -71,5 +72,25 @@ contains
     collision_detection = self%x_coordinate == other%x_coordinate &
                           .and. self%y_coordinate == other%y_coordinate
   end function collision_detection
+
+  ! Task 6
+  subroutine move_by(self, dx, dy)
+    class(alien), intent(inout) :: self
+    integer, intent(in) :: dx
+    integer, intent(in) :: dy
+
+    call self%teleport(self%x_coordinate + dx, self%y_coordinate + dy)
+  end subroutine move_by
+
+  subroutine move_fleet(aliens, dx, dy)
+    type(alien), intent(inout) :: aliens(:)
+    integer, intent(in) :: dx
+    integer, intent(in) :: dy
+    integer :: i
+
+    do i = 1, size(aliens)
+      call aliens(i)%move_by(dx, dy)
+    end do
+  end subroutine move_fleet
 
 end module ellens_alien_game

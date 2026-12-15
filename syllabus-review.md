@@ -69,7 +69,12 @@ These were left out on purpose:
 - the items that this report itself calls acceptable: the rounded stardate that passes in `captains-log`, and the amount already in the Type Extension concept;
 - moving `string-formatting` or `complex-numbers` in the tree.
 
-Still open: theme 3 (stubs that leave too little to do), and "Before launch" in the readiness section.
+Theme 3 is settled with one new last task in each of `coordinate-transformation`, `ellens-alien-game` and `hyperia-forex`.
+The student writes the new syntax from scratch, and uses it in an ordinary procedure that the stub declares, which is all that the tests call.
+The tests cannot check that the new syntax is used; the maintainer accepted this.
+`/` was dropped from `hyperia-forex` to make room.
+
+Still open: "Before launch" in the readiness section.
 
 ## Summary
 

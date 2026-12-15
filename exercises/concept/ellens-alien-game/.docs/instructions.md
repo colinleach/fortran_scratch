@@ -8,6 +8,7 @@ To Ellen's delight, you have offered to help, and she has given you the task of 
 The file `ellens_alien_game.f90` declares an empty type, `alien`, with its bindings.
 The procedures are declared below it: each bound procedure has its passed object, `self`, and `new_alien` is an ordinary function.
 Your job is to add the components of the type, and to write the body of each procedure.
+In task 6, you will also write a binding from scratch.
 
 ## 1. Create an alien
 
@@ -95,3 +96,27 @@ call ndnd%teleport(3, 6)
 ndnd%collision_detection(lrrr)
 ! => .true.
 ```
+
+## 6. Move a fleet
+
+Aliens also travel in fleets, and every alien in a fleet moves together.
+
+This time, the file does not declare the binding you need.
+Add one to the `alien` type, `move_by`, and write its subroutine.
+It takes two `integer` arguments, `dx` and `dy`, and moves the alien by those distances, starting from where it is.
+
+Then complete the `move_fleet` subroutine, an ordinary subroutine which is not bound to the type.
+It takes an array of `aliens`, and the distances `dx` and `dy`, and moves every alien in the array, by calling `move_by` on each one.
+
+```fortran
+type(alien) :: fleet(2)
+
+fleet = [new_alien(0, 0), new_alien(4, 7)]
+call move_fleet(fleet, 2, -3)
+fleet(1)%get_coordinates()
+! => [2, -3]
+fleet(2)%get_coordinates()
+! => [6, 4]
+```
+
+The tests call only `move_fleet`, so they cannot check that it uses your binding.
