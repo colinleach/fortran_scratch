@@ -21,6 +21,7 @@ It takes the `stack`, an allocatable `integer` array, and a `card`, an `integer`
 It adds the card to the top of the stack, in place.
 
 Elyse sometimes starts with no stack at all: if `stack` is not allocated, the card becomes the only card of a new stack.
+Check for this yourself: the tests cannot always detect a missing check, but without it the program may crash.
 
 ```fortran
 integer, allocatable :: stack(:)

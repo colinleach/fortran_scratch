@@ -28,6 +28,9 @@ Optional arguments usually come after the required ones.
 An argument that the caller left out does not exist, so never read it or set it without checking `present` first.
 The compiler does not catch this mistake, and with GFortran the program usually crashes.
 
+Check `present` in an `if` of its own.
+In `present(height) .and. height > 0`, Fortran may read `height` even when it is absent, since it does not promise to skip the second half of `.and.` or `.or.`.
+
 ### Default values
 
 Fortran has no syntax for a default value, as Python has with `def total(price, quantity=1)`.

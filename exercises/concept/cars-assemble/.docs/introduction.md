@@ -19,6 +19,14 @@ Fortran has six comparison operators, which compare two numbers and give a `logi
 
 When a comparison mixes an `integer` with a `double precision`, the integer is converted first, as in arithmetic from the [Numbers concept][concept-numbers].
 
+The results of `double precision` calculations are rarely exact, so do not compare them with `==`.
+Instead, check that their difference is smaller than a small number, called a *tolerance*, such as `1.0d-9`, which is 0.000000001:
+
+```fortran
+0.1d0 + 0.2d0 == 0.3d0                ! => .false.
+abs(0.1d0 + 0.2d0 - 0.3d0) < 1.0d-9   ! => .true.
+```
+
 Comparisons are applied after arithmetic, and before the logical operators, such as `.and.` and `.or.`, so these need no parentheses:
 
 ```fortran

@@ -38,6 +38,9 @@ a(2) = 99     ! a => [10, 99, 30, 40, 50]
 Compilers do not check indexes while the program runs, unless asked to.
 An index outside the array, such as `a(0)` or `a(6)`, is a bug, which may give a meaningless value, change some other variable, or crash the program.
 
+To check an index before using it, give the check an `if` of its own.
+In `i <= size(a) .and. a(i) > 0`, Fortran may read `a(i)` even when `i` is too big, since it does not promise to skip the second half of `.and.` or `.or.`.
+
 ## Assigning arrays
 
 Assigning one array to another of the same size copies every element, so the two can then change separately.
@@ -60,6 +63,13 @@ a = [10, 20, 30, 40, 50]
 a(2:4)    ! => [20, 30, 40]
 a(:2)     ! => [10, 20], from the start
 a(4:)     ! => [40, 50], to the end
+```
+
+A third number, the *step*, works as it does in a counted loop, from the [Loops concept][concept-loops], so a section can also skip elements or run backwards:
+
+```fortran
+a(1:5:2)    ! => [10, 30, 50]
+a(3:1:-1)   ! => [30, 20, 10]
 ```
 
 A section is an array in its own right, which can be passed to a function, or assigned to.

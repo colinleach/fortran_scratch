@@ -83,6 +83,7 @@ c%centre%x   ! => 0
 ```
 
 A component without a default value must be given, or the constructor is a compile error, such as `No initializer for component 'radius' given in the structure constructor`.
+The exception is an `allocatable` component, such as a deferred-length string: it can be left out, and is then unallocated.
 
 A variable declared as `type(circle) :: c` starts with the default values, even before anything is assigned to it.
 Components without a default value are undefined until they are set, as variables are.
@@ -160,6 +161,9 @@ b%x = 10
 a%x   ! => 3, unchanged
 b%x   ! => 10
 ```
+
+To change one component, assign to that component alone, as `b%x = 10` does.
+Rebuilding the whole value from itself, as in `fred = person(fred%name, 47)`, is standard Fortran, but GFortran 13 has a bug that can lose a deferred-length string, here `name`, without any message.
 
 This is like assigning a `struct` in C or Go.
 It is unlike Python, Java and JavaScript, where assigning an object to a second variable makes both names refer to the same object, so that a change through one name is seen through the other.

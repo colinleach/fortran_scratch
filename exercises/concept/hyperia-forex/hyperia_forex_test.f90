@@ -67,6 +67,8 @@ program hyperia_forex_test_main
   call assert_equal(1099, test_amount%cents, "9.99 HD * 1.1 rounds to 1099 cents")
   test_amount = 0.5d0 * currency_amount(1001, "HD")
   call assert_equal(501, test_amount%cents, "0.5 * 10.01 HD rounds half a cent up to 501 cents")
+  test_amount = currency_amount(-1001, "HD") * 0.5d0
+  call assert_equal(-501, test_amount%cents, "-10.01 HD * 0.5 rounds half a cent away from zero to -501 cents")
   test_amount = currency_amount(1000, "HD") / 2d0
   call assert_equal(500, test_amount%cents, "10.00 HD / 2 has 500 cents")
   call assert_equal("HD", test_amount%currency, "10.00 HD / 2 is in HD")
@@ -100,6 +102,8 @@ program hyperia_forex_test_main
   call assert_equal(1, test_amount%cents, "29.00 HD rounds to 1 cent in USD")
   test_amount = currency_amount(1000, "HD") .in. "USD"
   call assert_equal(1, test_amount%cents, "10.00 HD rounds half a cent up to 1 cent in USD")
+  test_amount = currency_amount(-3000, "HD") .in. "USD"
+  call assert_equal(-2, test_amount%cents, "-30.00 HD rounds half a cent away from zero to -2 cents in USD")
   test_amount = currency_amount(0, "USD") .in. "HD"
   call assert_equal(0, test_amount%cents, "0.00 USD is 0 cents in HD")
   test_amount = currency_amount(1234, "USD") .in. "USD"

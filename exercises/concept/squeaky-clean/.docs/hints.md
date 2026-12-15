@@ -34,7 +34,7 @@
 ## 6. Check whether an identifier is clean
 
 - `verify` checks every character of a string against a set of characters.
-- A `parameter`, from the [Basics concept][concept-basics], can hold the set of allowed characters.
+- A `parameter`, from the [Basics concept][concept-basics], can hold the set of allowed characters, declared with `len=*`, as in the [Strings concept][concept-strings].
 
 [concept-basics]: https://exercism.org/tracks/fortran/concepts/basics
 [concept-conditionals]: https://exercism.org/tracks/fortran/concepts/conditionals

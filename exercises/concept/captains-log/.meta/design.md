@@ -33,6 +33,7 @@ Teach the `randomness` concept: `random_number` on scalars and arrays, scaling t
   - Julia's task 6 is optional and untested (other argument types); it is dropped.
 - The tests check properties of many samples, not exact values.
   Each statistical limit is at least 10 standard deviations from its expected value, and each "comes up" test has a chance of failing below 1e-40, so a correct solution never fails by chance in practice.
+  Counting the two ends of task 4's range takes 10,000,000 samples, to catch a solution that rounds a random stardate, which gives them half as often as the others.
   Julia's test of uniform stardates (χ² < 10) fails about once in 150 runs; these tests do not copy it.
 - The tests that a value at each end of a range comes up (`NCC-1000`, `NCC-9999`, `41000.0`, `42000.0`) catch the usual off-by-one mistakes; checked: a scale of `8999` in task 2, `10000` in task 4, and `9` classes in task 1 each fail.
   A solution that does not shuffle in task 6 fails the tests of how often each starship is picked.

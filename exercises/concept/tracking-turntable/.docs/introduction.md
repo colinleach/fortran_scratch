@@ -70,8 +70,6 @@ So do many intrinsic functions, such as `sqrt` and `exp`:
 sqrt((-1d0, 0d0))   ! => (0.0d0, 1.0d0), which is i
 ```
 
-Comparing two complex numbers with `==` works, but the results of calculations are rarely exact, as the [Numbers concept][concept-numbers] explains for reals.
-
 ### The complex plane and polar form
 
 A complex number `x + yi` can stand for the point `(x, y)` in a plane.
@@ -92,5 +90,3 @@ Multiplying by a complex number with a distance of `1` and an angle `θ` rotates
 ```
 
 Multiplying by a positive real number `k` keeps the angle, and multiplies the distance from the origin by `k`.
-
-[concept-numbers]: https://exercism.org/tracks/fortran/concepts/numbers

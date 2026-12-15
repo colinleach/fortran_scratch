@@ -184,7 +184,7 @@ integer function total(cards)
 end function total
 
 ! total([1, 2, 4, 1])         ! => 8
-! total(a(2:3))               ! => 50, with a as above
+! total(a(2:3))               ! => 50, with a = [10, 20, 30, 40, 50]
 ! total([integer ::])         ! => 0
 ```
 

@@ -101,7 +101,7 @@ cards = [cards(:2), 6, cards(3:)]   ! => [3, 5, 6, 7, 8], with 6 at position 3
 A section such as `cards(6:)`, which starts after the last element, is empty, so the same code also works at either end of the array.
 
 The array on the right-hand side must be allocated.
-GFortran happens to treat `[cards, 8]` as `[8]` when `cards` is unallocated, even with its run-time checks, but that is not standard Fortran, and other compilers may give a wrong result or crash.
+When `cards` is unallocated, `[cards, 8]` is not standard Fortran: with GFortran, it sometimes gives `[8]`, and sometimes crashes, even with its run-time checks.
 
 ### Growing one element at a time
 

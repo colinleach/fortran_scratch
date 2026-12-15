@@ -124,8 +124,8 @@ shiftr(-16, 2)               ! => 1073741820: the sign bit becomes an ordinary b
 ishftc(int(b'1001'), 1, 4)   ! => 3: rotates only the 4 rightmost bits
 ```
 
-For values that are not negative, `shiftl(i, n)` multiplies by `2**n`, as long as no `1` bit is pushed off the left, and `shiftr(i, n)` divides by `2**n`, dropping the remainder.
-The shift must be between `0` and `bit_size(i)`; shifting by the full size gives `0`.
+For values that are not negative, `shiftl(i, n)` multiplies by `2**n`, as long as no `1` bit reaches the leftmost position, which marks a negative number, or is pushed past it, and `shiftr(i, n)` divides by `2**n`, dropping the remainder.
+The shift must be between `0` and `bit_size(i)`; shifting by the full size gives `0`, except that `shifta` of a negative value gives `-1`.
 
 ## Single bits and groups of bits
 

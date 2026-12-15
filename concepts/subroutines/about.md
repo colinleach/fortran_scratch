@@ -57,7 +57,7 @@ The intents are a promise that the compiler checks, and they tell a reader what 
 ## Changing an argument
 
 In C, Java, JavaScript, Python and Go, assigning to a parameter inside a function never changes the caller's variable.
-Changing the elements of an array or list that was passed in is another matter: the caller sees that change in all of them.
+Changing the elements of an array or list (a slice, in Go) that was passed in is another matter: the caller sees that change in all of them.
 In Fortran, a procedure's argument stands for the caller's own variable, so an assignment to an `intent(inout)` or `intent(out)` argument changes the caller's variable:
 
 ```fortran

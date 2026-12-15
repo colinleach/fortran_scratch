@@ -44,6 +44,14 @@ write(buffer, '(a, 2x, a)') "ab", "cd"   ! => "ab  cd"
 write(buffer, '("Table ", i0)') 5        ! => "Table 5"
 ```
 
+A format string can easily make a line too long.
+A string cannot simply continue on the next line, so split it in two, and join the parts with `//` and the `&` from the [Basics concept][concept-basics]:
+
+```fortran
+write(buffer, '("Table ", i0, ' // &
+              '" is taken")') 5          ! => "Table 5 is taken"
+```
+
 `a` writes a string at its own length, including any blanks at the end of a fixed-length variable, so trim it first.
 `f0.d` rounds the number to `d` digits after the decimal point.
 
@@ -66,4 +74,5 @@ read(text, *) n   ! n => 17
 
 The string must be a variable or a dummy argument: `read("17", *) n` is a compile error.
 
+[concept-basics]: https://exercism.org/tracks/fortran/concepts/basics
 [concept-strings]: https://exercism.org/tracks/fortran/concepts/strings

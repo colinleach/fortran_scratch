@@ -10,6 +10,9 @@ Fortran has three main numeric types:
 - `real`, for floating-point numbers with about 7 significant digits;
 - `double precision`, for floating-point numbers with about 15 significant digits.
 
+An `integer` holds values up to 2147483647, or down to -2147483648.
+A calculation that goes past these limits gives a wrong result, usually without an error.
+
 `double precision` is the usual choice for calculations, and the one this track uses.
 Its literals end in `d` and a power of ten: `1.5d0` means 1.5 × 10⁰, which is 1.5, and `2.5d3` means 2.5 × 10³, which is 2500.
 In this syllabus, a result written with `d0`, such as `! => 1.5d0`, is a `double precision`.

@@ -18,7 +18,7 @@ Without it, a pointer starts *undefined*.
 Even asking whether an undefined pointer refers to anything is an error.
 
 So give every pointer in a module or a program the starting value `=> null()`.
-Inside a procedure, a starting value applies only before the first call, as the [Basics concept][concept-basics] explains for other variables.
+Inside a procedure, a starting value applies only before the first call, as the [Loops concept][concept-loops] explains for other variables.
 There, make a local pointer refer to something before using it.
 
 ## `=>` and `=`
@@ -126,5 +126,5 @@ end subroutine add_point
 
 The argument passed must be a pointer, or, for an `intent(in)` pointer, a variable with the `target` attribute.
 
-[concept-basics]: https://exercism.org/tracks/fortran/concepts/basics
+[concept-loops]: https://exercism.org/tracks/fortran/concepts/loops
 [concept-derived-types]: https://exercism.org/tracks/fortran/concepts/derived-types

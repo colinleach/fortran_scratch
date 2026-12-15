@@ -38,5 +38,5 @@ Teach the `array-masks` concept: using `logical` masks to search, select, add up
 - `odd_cards` returns an array whose size depends on the stack.
   Rather than making it allocatable, the stub declares the result's size as `count(mod(stack, 2) /= 0)`.
   This shows the mask that the task needs, so the task practises `pack` itself, not finding the mask.
-- No test of `odd_cards` has a stack without odd cards: the result would be empty, and the stub's empty placeholder would pass it.
-- The stub's placeholders are `-1`, or arrays filled with `-1`, which no test expects, so every test fails on the stub.
+- The test of `odd_cards` with no odd cards passes on the stub, since the stub declares the size of the result, here 0.
+- The stub's placeholders are `-1`, or arrays filled with `-1`, which no test expects, so every other test fails on the stub.

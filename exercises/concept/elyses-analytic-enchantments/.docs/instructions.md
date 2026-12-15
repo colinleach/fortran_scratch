@@ -38,6 +38,7 @@ first_even_card_position([5, 2, 3, 1])
 
 Complete the `odd_cards` function, which takes a `stack`.
 It returns a new array of the odd cards in the stack, in the order they appear in the stack.
+If there is no odd card, the result is an empty array.
 The size of the result is already declared in the stub.
 
 ```fortran

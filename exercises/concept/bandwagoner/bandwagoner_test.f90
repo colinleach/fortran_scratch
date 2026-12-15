@@ -81,6 +81,11 @@ program bandwagoner_test_main
                     is_same_team(test_team, &
                                  create_team("Boston Celtics", create_coach("Red Auerbach", .false.), create_stats(58, 21))), &
                     "different losses are a different team")
+  call replace_coach(test_team, create_coach("Brad Stevens", .false.))
+  call assert_equal(.true., &
+                    is_same_team(test_team, &
+                                 create_team("Boston Celtics", create_coach("Brad Stevens", .false.), create_stats(58, 22))), &
+                    "replace_coach does not change the name or the stats")
 
   ! Task 6: Check if you should root for a team
   call set_task(6)

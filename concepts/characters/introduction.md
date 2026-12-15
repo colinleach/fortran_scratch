@@ -69,7 +69,7 @@ Each lowercase letter's code is 32 more than its capital's, and Fortran has no b
 achar(iachar("b") - 32)   ! => "B"
 ```
 
-Check first that the character is a letter, or other characters would be changed too.
+Check first that the character is a lowercase letter: otherwise other characters, such as `"B"` or `"!"`, would be changed too.
 
 ## Checking a set of characters
 

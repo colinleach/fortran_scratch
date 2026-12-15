@@ -39,7 +39,8 @@ Then complete three functions:
 - `new_wizard` takes no arguments, and returns a new `wizard`, whose type is `"Wizard"`.
 - `describe` is bound to `fighter`, and returns a description of the character, formatted as `"Character is a <character type>"`.
 
-The placeholders in `new_warrior` and `new_wizard`, `warrior()` and `wizard()`, compile only while `fighter` is still empty, so replace them when you add the component.
+The placeholders in `new_warrior` and `new_wizard`, `warrior()` and `wizard()`, do not set the component, so replace them when you add it.
+The compiler may not remind you.
 
 ```fortran
 type(warrior) :: hilda

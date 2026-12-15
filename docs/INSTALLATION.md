@@ -9,7 +9,7 @@ CMake is optional.
 
 ## Prerequisite: A Modern Fortran Compiler
 
-This language track requires a compiler with [Fortran 2003](https://en.wikipedia.org/wiki/Fortran#Fortran_2003) support.
+This language track requires a compiler with [Fortran 2008](https://en.wikipedia.org/wiki/Fortran#Fortran_2008) support.
 All major compilers released in the last few years should be compatible.
 
 The following will describes installation of [GNU Fortran](https://gcc.gnu.org/fortran/) or GFortran.
