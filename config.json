@@ -211,7 +211,7 @@
         "prerequisites": [
           "allocatable-arrays"
         ],
-        "status": "wip"
+        "status": "beta"
       },
       {
         "slug": "robot-revolution",
@@ -235,7 +235,7 @@
         "prerequisites": [
           "allocatable-arrays"
         ],
-        "status": "wip"
+        "status": "beta"
       },
       {
         "slug": "party-robot",
@@ -259,7 +259,7 @@
         "prerequisites": [
           "string-formatting"
         ],
-        "status": "wip"
+        "status": "beta"
       },
       {
         "slug": "bandwagoner",
@@ -271,7 +271,7 @@
         "prerequisites": [
           "string-formatting"
         ],
-        "status": "wip"
+        "status": "beta"
       },
       {
         "slug": "ellens-alien-game",
@@ -367,7 +367,7 @@
         "prerequisites": [
           "string-formatting"
         ],
-        "status": "wip"
+        "status": "beta"
       },
       {
         "slug": "captains-log",
@@ -379,7 +379,7 @@
         "prerequisites": [
           "string-formatting"
         ],
-        "status": "wip"
+        "status": "beta"
       }
     ],
     "practice": [

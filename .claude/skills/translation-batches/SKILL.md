@@ -98,6 +98,10 @@ Run every command from the root of the track repo, with `<skill>` standing for t
    - A table of locales with Translated / Copied / Failed counts, and the issue closed: done; the PR's completeness check re-runs and passes.
    - "Above the word cap: this one waits for iHiD", with the count: either wait for approval, or close the PR and open smaller batches; the count in the message is the exact figure to plan against.
    - While it runs, the PR's `i18n / completeness` check fails, listing each missing file per locale. That is expected, not an error to fix.
+   - "The translations are written but could not be pushed", with a `git rebase` conflict: another translation reached `exercism/i18n` `main` first and touched the same file, usually the track's metadata catalog (`locales/<locale>/metadata/<track>.json`), which every batch of the same track changes.
+     The bot's own runs are queued one at a time, but an over-cap issue approved by hand is pushed outside that queue, so it can collide with a run in progress.
+     Nothing needs fixing: the hourly sweep (`retry-stale-issues.yml` in `exercism/translator`) runs the issue again once it has been quiet for two hours, and the rerun translates only what is still missing.
+     Ask for help only if an issue gets the `needs-attention` label, which the sweep skips.
 
 ## Notes
 
