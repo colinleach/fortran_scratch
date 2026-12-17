@@ -42,7 +42,7 @@
           "basics"
         ],
         "prerequisites": [],
-        "status": "wip"
+        "status": "beta"
       },
       {
         "slug": "annalyns-infiltration",
@@ -54,7 +54,7 @@
         "prerequisites": [
           "basics"
         ],
-        "status": "wip"
+        "status": "beta"
       },
       {
         "slug": "currency-exchange",
@@ -66,7 +66,7 @@
         "prerequisites": [
           "booleans"
         ],
-        "status": "wip"
+        "status": "beta"
       },
       {
         "slug": "cars-assemble",
@@ -78,7 +78,7 @@
         "prerequisites": [
           "numbers"
         ],
-        "status": "wip"
+        "status": "beta"
       },
       {
         "slug": "log-levels",
@@ -90,7 +90,7 @@
         "prerequisites": [
           "conditionals"
         ],
-        "status": "wip"
+        "status": "beta"
       },
       {
         "slug": "interest-is-interesting",
@@ -102,7 +102,7 @@
         "prerequisites": [
           "strings"
         ],
-        "status": "wip"
+        "status": "beta"
       },
       {
         "slug": "squeaky-clean",
@@ -114,7 +114,7 @@
         "prerequisites": [
           "loops"
         ],
-        "status": "wip"
+        "status": "beta"
       },
       {
         "slug": "blackjack",
@@ -126,7 +126,7 @@
         "prerequisites": [
           "loops"
         ],
-        "status": "wip"
+        "status": "beta"
       },
       {
         "slug": "elyses-enchantments",
@@ -138,7 +138,7 @@
         "prerequisites": [
           "loops"
         ],
-        "status": "wip"
+        "status": "beta"
       },
       {
         "slug": "lasagna-master",
@@ -151,7 +151,7 @@
           "arrays",
           "select-case"
         ],
-        "status": "wip"
+        "status": "beta"
       },
       {
         "slug": "lillys-lasagna-leftovers",
@@ -175,7 +175,7 @@
         "prerequisites": [
           "subroutines"
         ],
-        "status": "wip"
+        "status": "beta"
       },
       {
         "slug": "magician-in-training",
@@ -331,7 +331,7 @@
         "prerequisites": [
           "loops"
         ],
-        "status": "wip"
+        "status": "beta"
       },
       {
         "slug": "secrets",
@@ -343,7 +343,7 @@
         "prerequisites": [
           "numbers"
         ],
-        "status": "wip"
+        "status": "beta"
       },
       {
         "slug": "tracking-turntable",
@@ -355,7 +355,7 @@
         "prerequisites": [
           "numbers"
         ],
-        "status": "wip"
+        "status": "beta"
       },
       {
         "slug": "hyperinflation-hits-hyperia",
